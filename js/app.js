@@ -102,6 +102,8 @@
     destroyPlayer();
     current = c;
     pushRecent(c.id);
+    var directPage = !c.live && c.status === 'PAGE' && c.page && !c.yt;
+    if (directPage && getMode() !== 'frame') return gotoExternal(c.page);
     show('player');
     $('osdName').textContent = c.name;
     updFavBtn();
@@ -110,8 +112,7 @@
     $('loader').classList.add('hidden');
     hideFrame();
     if (c.live) return playHls(c);
-    /* Official page only: open it directly (one click). BACK returns to Taube TV. */
-    if (c.status === 'PAGE' && c.page && !c.yt) return gotoExternal(c.page);
+    if (directPage) { $('pagebox').classList.add('hidden'); return openFrame(c.page); }
     showPageBox(c);
   }
 
@@ -164,9 +165,21 @@
     try { f.src = 'about:blank'; } catch (e) {}
     $('osd').classList.remove('pin');
   }
-  /* Full navigation: BACK on the remote returns to Taube TV via browser history. */
+  /* Open mode: tab (new tab, closing it returns here), same (full navigation), frame (iframe with Geri bar) */
+  var MODES = ['tab', 'same', 'frame'];
+  var MODE_TXT = { tab: 'Yeni tab', same: 'Eyni səhifə', frame: 'Pəncərə (iframe)' };
+  function getMode() { try { var m = localStorage.getItem('ttv_mode'); if (MODES.indexOf(m) >= 0) return m; } catch (e) {} return 'tab'; }
+  function setModeBtn() { var b = $('modeBtn'); if (b) b.textContent = '⚙ Açılış: ' + MODE_TXT[getMode()]; }
+  function cycleMode() { var i = (MODES.indexOf(getMode()) + 1) % MODES.length; try { localStorage.setItem('ttv_mode', MODES[i]); } catch (e) {} setModeBtn(); }
   function gotoExternal(url) {
+    var m = getMode();
+    if (m === 'frame' && screen === 'player') return openFrame(url);
     try { sessionStorage.setItem('ttv_ret', JSON.stringify({ id: current && current.id })); } catch (e) {}
+    if (m === 'tab') {
+      var w = null;
+      try { w = window.open(url, '_blank'); } catch (e) {}
+      if (w) return;
+    }
     window.location.href = url;
   }
   /* iframe mode (experimental): many sites send X-Frame-Options and refuse to load. */
@@ -234,6 +247,7 @@
     else if (a === 'openpage' && current && current.page) gotoExternal(current.page);
     else if (a === 'gopage' && current && current.page) gotoExternal(current.page);
     else if (a === 'iframe' && current && current.page) openFrame(current.page);
+    else if (a === 'mode') cycleMode();
     else if (a === 'goyt' && current && current.yt) gotoExternal(current.yt);
     else if (a === 'goalt' && current && current.alt) gotoExternal(current.alt);
     else if (a === 'gosite' && current && current.site) gotoExternal(current.site);
@@ -314,7 +328,7 @@
     x.timeout = 10000;
     x.onload = function () {
       try { channels = JSON.parse(x.responseText).channels; } catch (e) { channels = []; }
-      buildHome(); show('home'); restoreReturn();
+      buildHome(); setModeBtn(); show('home'); restoreReturn();
     };
     x.onerror = x.ontimeout = function () { channels = []; buildHome(); show('home'); };
     x.send();

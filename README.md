@@ -49,3 +49,9 @@ Seçim: GitHub Pages (pulsuz, HTTPS). Alternativ: Cloudflare Pages, Netlify.
 
 ## YouTube canlı keçidi
 `yt` sahəsi doldurulubsa (məs. TRT Haber, TRT Spor), kanalda həm rəsmi səhifə, həm "YouTube canlı" düyməsi çıxır. Taube brauzerində YouTube-un davranışı yoxlanmayıb.
+
+## Açılış rejimi (ana ekranda "⚙ Açılış")
+- **Yeni tab** (standart): rəsmi səhifə yeni tabda açılır. Tabı bağlayanda Taube TV qalır. TV brauzeri yeni tab açmırsa, eyni səhifədə açılır.
+- **Eyni səhifə**: tam keçid. BACK sayta görə işləməyə bilər.
+- **Pəncərə (iframe)**: səhifə Taube TV daxilində açılır, yuxarıda "Geri" düyməsi qalır. Sayt iframe-i bloklayırsa boş qalır.
+Seçim yadda saxlanır.
