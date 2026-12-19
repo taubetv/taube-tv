@@ -111,7 +111,7 @@
     hideFrame();
     if (c.live) return playHls(c);
     /* Official page only: open it directly (one click). BACK returns to Taube TV. */
-    if (c.status === 'PAGE' && c.page) return gotoExternal(c.page);
+    if (c.status === 'PAGE' && c.page && !c.yt) return gotoExternal(c.page);
     showPageBox(c);
   }
 
@@ -153,6 +153,7 @@
     $('bGo').classList.toggle('hidden', !c.page);
     $('bFrame').classList.toggle('hidden', !c.page);
     $('bAlt').classList.toggle('hidden', !c.alt);
+    $('bYt').classList.toggle('hidden', !c.yt);
     $('bSite').classList.toggle('hidden', !c.site);
     $('pagebox').classList.remove('hidden');
     $('osd').classList.add('off');
@@ -233,6 +234,7 @@
     else if (a === 'openpage' && current && current.page) gotoExternal(current.page);
     else if (a === 'gopage' && current && current.page) gotoExternal(current.page);
     else if (a === 'iframe' && current && current.page) openFrame(current.page);
+    else if (a === 'goyt' && current && current.yt) gotoExternal(current.yt);
     else if (a === 'goalt' && current && current.alt) gotoExternal(current.alt);
     else if (a === 'gosite' && current && current.site) gotoExternal(current.site);
     else if (a === 'favs') openGrid('★ Favoritlər', load(LS.fav).map(byId).filter(Boolean), 'favs');

@@ -7,7 +7,7 @@ Vanilla HTML/CSS/JS Smart TV portalı. Framework və build addımı yoxdur. Büt
 - **PAGE** – rəsmi canlı yayım səhifəsi var, birbaşa stream təsdiqlənməyib.
 - **UNAVAILABLE** – etibarlı mənbə tapılmayıb.
 
-Hazırkı vəziyyət (2026-12-19): VERIFIED 0, PAGE 4 (AzTV, TRT Haber, Россия 24, NASA Live), UNAVAILABLE 35.
+Hazırkı vəziyyət (2026-12-19): VERIFIED 0. Əsas siyahıda PAGE: AZ 2, TR 5, RU 12, World 1 (+ NatGeo/Discovery üçün rəsmi pulsuz məzmun keçidi). Mənbəsi tapılmayan 26 kanal `data/unavailable.json` faylında saxlanır və göstərilmir.
 Araşdırma web axtarışı və səhifə oxuma ilə aparılıb. Yayımı real oxutmaq mümkün olmayıb və səhifə mətnində `.m3u8` ünvanı görünməyib, ona görə heç bir kanal VERIFIED deyil.
 
 ## Telefonla GitHub Pages-ə yerləşdirmə
@@ -46,3 +46,6 @@ Seçim: GitHub Pages (pulsuz, HTTPS). Alternativ: Cloudflare Pages, Netlify.
 - `live` doldurulubsa: kanal tam ekranda birbaşa oynayır. Alınmasa, xəta ekranında "Rəsmi səhifəni aç" çıxır.
 - `live` boşdur, `page` var (PAGE): kanala basanda rəsmi səhifə birbaşa açılır. Səhifədəki "canlı" düyməsini özünüz basmalısınız (başqa saytın player-inə tətbiqdən nəzarət etmək olmur). BACK Taube TV-yə qaytarır.
 - `live` tapmaq üçün (kompüterdə/notebook-da): rəsmi səhifəni Chrome-da açın, F12 → Network → "m3u8" süzgəci → yayımı başladın → çıxan `.m3u8` ünvanını `live` sahəsinə yazın. Tokenli, geo-bloklu və ya DRM-li ünvanlar işləməyəcək; real TV-də test etmədən VERIFIED etməyin.
+
+## YouTube canlı keçidi
+`yt` sahəsi doldurulubsa (məs. TRT Haber, TRT Spor), kanalda həm rəsmi səhifə, həm "YouTube canlı" düyməsi çıxır. Taube brauzerində YouTube-un davranışı yoxlanmayıb.
