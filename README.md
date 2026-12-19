@@ -7,7 +7,7 @@ Vanilla HTML/CSS/JS Smart TV portalı. Framework və build addımı yoxdur. Büt
 - **PAGE** – rəsmi canlı yayım səhifəsi var, birbaşa stream təsdiqlənməyib.
 - **UNAVAILABLE** – etibarlı mənbə tapılmayıb.
 
-Hazırkı vəziyyət (2026-12-19): VERIFIED 0. Əsas siyahıda PAGE: AZ 2, TR 5, RU 12, World 1 (+ NatGeo/Discovery üçün rəsmi pulsuz məzmun keçidi). Mənbəsi tapılmayan 26 kanal `data/unavailable.json` faylında saxlanır və göstərilmir.
+Hazırkı vəziyyət (2026-12-19): VERIFIED 0. Əsas siyahıda PAGE: AZ 7, TR 5, RU 12, World 1 (+ NatGeo/Discovery üçün rəsmi pulsuz məzmun keçidi). Mənbəsi tapılmayan 23 kanal `data/unavailable.json` faylında saxlanır və göstərilmir.
 Araşdırma web axtarışı və səhifə oxuma ilə aparılıb. Yayımı real oxutmaq mümkün olmayıb və səhifə mətnində `.m3u8` ünvanı görünməyib, ona görə heç bir kanal VERIFIED deyil.
 
 ## Telefonla GitHub Pages-ə yerləşdirmə

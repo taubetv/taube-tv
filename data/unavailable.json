@@ -2,36 +2,8 @@
  "note": "Mənbəsi tapılmayan kanallar. Əsas siyahıda göstərilmir.",
  "channels": [
   {
-   "id": "az-atv",
-   "name": "ATV",
-   "cat": "az",
-   "status": "UNAVAILABLE",
-   "live": "",
-   "page": "",
-   "site": "",
-   "alt": "",
-   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi.",
-   "logo": "",
-   "checked": "2026-12-19",
-   "yt": ""
-  },
-  {
    "id": "az-xəzər-tv",
    "name": "Xəzər TV",
-   "cat": "az",
-   "status": "UNAVAILABLE",
-   "live": "",
-   "page": "",
-   "site": "",
-   "alt": "",
-   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi.",
-   "logo": "",
-   "checked": "2026-12-19",
-   "yt": ""
-  },
-  {
-   "id": "az-arb",
-   "name": "ARB",
    "cat": "az",
    "status": "UNAVAILABLE",
    "live": "",
@@ -102,20 +74,6 @@
   {
    "id": "az-real-tv",
    "name": "Real TV",
-   "cat": "az",
-   "status": "UNAVAILABLE",
-   "live": "",
-   "page": "",
-   "site": "",
-   "alt": "",
-   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi.",
-   "logo": "",
-   "checked": "2026-12-19",
-   "yt": ""
-  },
-  {
-   "id": "az-baku-tv",
-   "name": "Baku TV",
    "cat": "az",
    "status": "UNAVAILABLE",
    "live": "",
