@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taube TV</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <header class="top"><h1>TAUBE <b>TV</b></h1><span id="clock"></span></header>
+    <div class="cards" id="cards"></div>
+    <div class="row" id="homeBtns">
+      <button class="btn f" data-act="favs">★ Favoritlər</button>
+      <button class="btn f" data-act="recent">⟲ Son baxılan</button>
+      <button class="btn f" data-act="search">⌕ Axtarış</button>
+    </div>
+    <p class="hint">▲ ▼ ◀ ▶ hərəkət · OK seç · BACK geri</p>
+  </section>
+
+  <!-- GRID -->
+  <section id="grid" class="screen hidden">
+    <header class="top"><h2 id="gridTitle"></h2><span id="gridCount"></span></header>
+    <div class="chan-grid" id="chanGrid"></div>
+  </section>
+
+  <!-- PLAYER -->
+  <section id="player" class="screen hidden">
+    <video id="video" playsinline autoplay></video>
+    <iframe id="frame" class="hidden" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+    <div id="pagebox" class="center hidden">
+      <h3 id="pbName"></h3>
+      <p id="pbMsg"></p>
+      <div class="row" id="pbBtns">
+        <button class="btn f" data-act="gopage" id="bGo">🌐 Rəsmi səhifəni aç</button>
+        <button class="btn f" data-act="iframe" id="bFrame">▣ Pəncərədə aç (təcrübi)</button>
+        <button class="btn f" data-act="goalt" id="bAlt">▶ Pulsuz məzmun</button>
+        <button class="btn f" data-act="gosite" id="bSite">⌂ Rəsmi sayt</button>
+        <button class="btn f" data-act="back">← Geri</button>
+      </div>
+    </div>
+    <div id="loader" class="center hidden"><div class="spin"></div><p>Yüklənir…</p></div>
+    <div id="error" class="center hidden">
+      <p id="errMsg"></p>
+      <div class="row">
+        <button class="btn f" data-act="retry">↻ Yenidən cəhd</button>
+        <button class="btn f" data-act="openpage" id="pageBtn">🌐 Rəsmi səhifəni aç</button>
+        <button class="btn f" data-act="back">← Geri</button>
+      </div>
+    </div>
+    <div id="osd" class="osd">
+      <span id="osdName"></span>
+      <span class="osd-btns">
+        <button class="btn f" data-act="fav" id="favBtn">☆</button>
+        <button class="btn f" data-act="fs">⛶ Tam ekran</button>
+        <button class="btn f" data-act="back">← Geri</button>
+      </span>
+    </div>
+  </section>
+
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
