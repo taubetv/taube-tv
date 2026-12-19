@@ -3,10 +3,10 @@
   'use strict';
 
   var CATS = [
-    { id: 'az', icon: '🇦🇿', name: 'AZƏRBAYCAN' },
-    { id: 'tr', icon: '🇹🇷', name: 'TÜRKİYƏ' },
-    { id: 'ru', icon: '🇷🇺', name: 'RUSİYA' },
-    { id: 'world', icon: '🌍', name: 'NATIONAL GEOGRAPHIC & DISCOVERY' }
+    { id: 'az', icon: '🇦🇿', name: 'AZƏRBAYCAN', short: 'AZ' },
+    { id: 'tr', icon: '🇹🇷', name: 'TÜRKİYƏ', short: 'TR' },
+    { id: 'ru', icon: '🇷🇺', name: 'RUSİYA', short: 'RU' },
+    { id: 'world', icon: '🌍', name: 'NATIONAL GEOGRAPHIC & DISCOVERY', short: 'Dünya' }
   ];
   var LS = { fav: 'ttv_fav', recent: 'ttv_recent' };
 
@@ -71,6 +71,9 @@
         '</div><div class="st ' + st.cls + '">' + st.txt + '</div></div>';
     });
     $('chanGrid').innerHTML = h;
+    var t = '';
+    CATS.forEach(function (c) { t += '<button class="btn f tab' + (c.id === mode ? ' active' : '') + '" data-cat="' + c.id + '">' + c.icon + ' ' + c.short + '</button>'; });
+    $('tabs').innerHTML = t;
     show('grid');
     focusFirst($('chanGrid'));
   }
@@ -273,7 +276,9 @@
     else if (el.getAttribute('data-cat')) {
       var id = el.getAttribute('data-cat'), cat = CATS.filter(function (c) { return c.id === id; })[0];
       var list = channels.filter(function (c) { return c.cat === id; });
+      var fromTab = el.classList.contains('tab');
       openGrid(cat.icon + ' ' + cat.name, list, id);
+      if (fromTab) { var nt = $('tabs').querySelector('[data-cat="' + id + '"]'); if (nt) nt.focus(); }
     } else if (el.getAttribute('data-id')) {
       var c = byId(el.getAttribute('data-id'));
       if (c) play(c);
