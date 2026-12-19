@@ -65,3 +65,5 @@ h2{font-size:4vh;font-weight:500}
 .badge.PAGE{background:#5a4a1f;color:var(--acc)}
 .badge.UNAVAILABLE{background:#3a2020;color:#e58a85}
 .osd.pin{opacity:1!important;pointer-events:auto!important;background:#000d}
+
+#grid .top{justify-content:flex-start;align-items:center;gap:2vw}#grid .top #gridCount{margin-left:auto}
