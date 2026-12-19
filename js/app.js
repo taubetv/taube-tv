@@ -109,11 +109,20 @@
     $('error').classList.add('hidden');
     $('loader').classList.add('hidden');
     hideFrame();
-    if (c.status === 'VERIFIED' && c.live) return playHls(c);
+    if (c.live) return playHls(c);
+    /* Official page only: open it directly (one click). BACK returns to Taube TV. */
+    if (c.status === 'PAGE' && c.page) return gotoExternal(c.page);
     showPageBox(c);
   }
 
+  function enterFs() {
+    var el = $('player'), d = document, req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (d.fullscreenElement || d.webkitFullscreenElement || !req) return;
+    try { var p = req.call(el); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+
   function playHls(c) {
+    enterFs();
     $('pagebox').classList.add('hidden');
     $('loader').classList.remove('hidden');
     var v = $('video');

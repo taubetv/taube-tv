@@ -7,7 +7,7 @@ Vanilla HTML/CSS/JS Smart TV portalı. Framework və build addımı yoxdur. Büt
 - **PAGE** – rəsmi canlı yayım səhifəsi var, birbaşa stream təsdiqlənməyib.
 - **UNAVAILABLE** – etibarlı mənbə tapılmayıb.
 
-Hazırkı vəziyyət (2026-12-19): VERIFIED 0, PAGE 3 (AzTV, TRT Haber, Россия 24), UNAVAILABLE 30.
+Hazırkı vəziyyət (2026-12-19): VERIFIED 0, PAGE 4 (AzTV, TRT Haber, Россия 24, NASA Live), UNAVAILABLE 35.
 Araşdırma web axtarışı və səhifə oxuma ilə aparılıb. Yayımı real oxutmaq mümkün olmayıb və səhifə mətnində `.m3u8` ünvanı görünməyib, ona görə heç bir kanal VERIFIED deyil.
 
 ## Telefonla GitHub Pages-ə yerləşdirmə
@@ -41,3 +41,8 @@ Seçim: GitHub Pages (pulsuz, HTTPS). Alternativ: Cloudflare Pages, Netlify.
 ## Test statusu
 - Simulyasiya (jsdom, 12 yoxlama: menyu, kateqoriya, status sıralaması, PAGE/UNAVAILABLE axını, iframe, BACK): keçdi. Bu real cihaz testi deyil.
 - Real Taube TV testi: edilməyib. Plan: `TEST_PLAN.md`.
+
+## Kanala basanda birbaşa canlı yayım necə işləyir
+- `live` doldurulubsa: kanal tam ekranda birbaşa oynayır. Alınmasa, xəta ekranında "Rəsmi səhifəni aç" çıxır.
+- `live` boşdur, `page` var (PAGE): kanala basanda rəsmi səhifə birbaşa açılır. Səhifədəki "canlı" düyməsini özünüz basmalısınız (başqa saytın player-inə tətbiqdən nəzarət etmək olmur). BACK Taube TV-yə qaytarır.
+- `live` tapmaq üçün (kompüterdə/notebook-da): rəsmi səhifəni Chrome-da açın, F12 → Network → "m3u8" süzgəci → yayımı başladın → çıxan `.m3u8` ünvanını `live` sahəsinə yazın. Tokenli, geo-bloklu və ya DRM-li ünvanlar işləməyəcək; real TV-də test etmədən VERIFIED etməyin.

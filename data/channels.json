@@ -436,6 +436,86 @@
    "logo": "",
    "checked": "2026-12-19",
    "section": "Discovery"
+  },
+  {
+   "id": "tr-trt-belgesel",
+   "name": "TRT Belgesel",
+   "cat": "tr",
+   "status": "UNAVAILABLE",
+   "live": "",
+   "page": "",
+   "site": "",
+   "alt": "",
+   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi. Yalnız TRT yayım axını səhifələri tapıldı, canlı yayım səhifəsi tapılmadı.",
+   "logo": "",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "tr-tlc",
+   "name": "TLC",
+   "cat": "tr",
+   "status": "UNAVAILABLE",
+   "live": "",
+   "page": "",
+   "site": "",
+   "alt": "",
+   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi. Rəsmi canlı yayım səhifəsi tapılmadı (kanal Discovery qrupuna aiddir, adətən provayder/ödənişli xidmətdir).",
+   "logo": "",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "ru-rt-documentary",
+   "name": "RT Documentary",
+   "cat": "ru",
+   "status": "UNAVAILABLE",
+   "live": "",
+   "page": "",
+   "site": "",
+   "alt": "",
+   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi. Yalnız üçüncü tərəf agreqatorları göründü, onlar əlavə edilmədi. Kanal dövlət mediasıdır, bəzi ölkələrdə məhduddur.",
+   "logo": "",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "ru-моя-планета",
+   "name": "Моя планета",
+   "cat": "ru",
+   "status": "UNAVAILABLE",
+   "live": "",
+   "page": "",
+   "site": "",
+   "alt": "",
+   "note": "Etibarlı canlı yayım mənbəyi təsdiqlənmədi.",
+   "logo": "",
+   "checked": "2026-12-19"
+  },
+  {
+   "id": "world-nasa-live",
+   "name": "NASA Live",
+   "cat": "world",
+   "status": "PAGE",
+   "live": "",
+   "page": "https://www.nasa.gov/live/",
+   "site": "",
+   "alt": "",
+   "note": "NASA-nın rəsmi pulsuz canlı yayım səhifəsi (sənədli kanal deyil, elmi yayımdır). Birbaşa stream təsdiqlənməyib.",
+   "logo": "",
+   "checked": "2026-12-19",
+   "section": "Pulsuz elmi/sənədli"
+  },
+  {
+   "id": "world-dw-documentary",
+   "name": "DW Documentary",
+   "cat": "world",
+   "status": "UNAVAILABLE",
+   "live": "",
+   "page": "",
+   "site": "",
+   "alt": "",
+   "note": "DW pulsuz yayımçıdır, lakin rəsmi canlı səhifə bu araşdırmada təsdiqlənmədi (yalnız üçüncü tərəf saytlar göründü).",
+   "logo": "",
+   "checked": "2026-12-19",
+   "section": "Pulsuz elmi/sənədli"
   }
  ]
 }
