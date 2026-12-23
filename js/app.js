@@ -18,6 +18,17 @@
   var hls = null, loadTimer = null, frameTimer = null, barTimer = null, toastTimer = null;
   var menuOpen = false, triedFs = false;
 
+  var VER = 'v8';
+  var lastChoose = 0, lastChooseIdx = -1;
+  function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
+  window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
+  function choose(i) {
+    var now = new Date().getTime();
+    if (i === lastChooseIdx && now - lastChoose < 600) return;   /* click + key + mouseup of one press: take the first */
+    lastChoose = now; lastChooseIdx = i;
+    closeMenu();
+    try { select(i); } catch (err) { toast('Xəta: ' + err.message, 8000); dbg('XƏTA select: ' + err.message); }
+  }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
@@ -272,6 +283,7 @@
 
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, key = e.key;
+    dbg('key ' + k + ' ' + key);
     var back = k === 4 || k === 8 || k === 27 || k === 461 || k === 10009 || key === 'Escape' || key === 'GoBack' || key === 'BrowserBack';
     var up = k === 38 || key === 'ArrowUp', down = k === 40 || key === 'ArrowDown';
     var left = k === 37 || key === 'ArrowLeft', right = k === 39 || key === 'ArrowRight';
@@ -288,7 +300,8 @@
       else if (ok) {
         e.preventDefault();
         var i = menuItems().indexOf(document.activeElement);
-        if (i >= 0) { closeMenu(); select(i); $('chBtn').focus(); }
+        if (i < 0) i = hoverIdx >= 0 ? hoverIdx : (cur >= 0 ? cur : 0);
+        choose(i);
       }
       return;
     }
@@ -316,11 +329,38 @@
     }
   });
 
+  var hoverIdx = -1;
+  function itemOf(t) {
+    while (t && t !== document && t.nodeType === 1) {
+      if (t.getAttribute('data-i') !== null) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener('mouseover', function (e) {
+    var it = itemOf(e.target);
+    if (it && menuOpen) { hoverIdx = parseInt(it.getAttribute('data-i'), 10); if (document.activeElement !== it) it.focus(); }
+  });
+  document.addEventListener('mouseup', function (e) {
+    dbg('mouseup ' + (e.target && e.target.tagName));
+    var it = itemOf(e.target);
+    if (it && menuOpen) choose(parseInt(it.getAttribute('data-i'), 10));
+  });
+  document.addEventListener('keyup', function (e) {
+    /* some TV browsers deliver OK only as keyup */
+    var ok = e.keyCode === 13 || e.keyCode === 23 || e.key === 'Enter';
+    if (ok && menuOpen) {
+      var i = menuItems().indexOf(document.activeElement);
+      if (i >= 0) choose(i);
+    }
+  });
   document.addEventListener('click', function (e) {
     var t = e.target;
+    dbg('click ' + (t && t.tagName));
     if (t && t.id === 'menu') { closeMenu(); return; }
+    var it = itemOf(t);
+    if (it) { choose(parseInt(it.getAttribute('data-i'), 10)); return; }
     while (t && t !== document && t.nodeType === 1) {
-      if (t.getAttribute('data-i') !== null) { var i = parseInt(t.getAttribute('data-i'), 10); closeMenu(); select(i); return; }
       if (t.getAttribute('data-act')) { act(t.getAttribute('data-act')); return; }
       t = t.parentNode;
     }
