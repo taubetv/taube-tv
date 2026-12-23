@@ -41,7 +41,8 @@
    "yt": "",
    "note": "ATV-nin öz player səhifəsi (atv.az/live səhifəsindəki keçid). Birbaşa .m3u8 deyil. Televizorda yoxlanmayıb.",
    "logo": "",
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "nosandbox": true
   },
   {
    "id": "az-baku-tv",

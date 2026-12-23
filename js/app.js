@@ -18,7 +18,7 @@
   var hls = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v9';
+  var VER = 'v10';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
@@ -133,6 +133,8 @@
     f.setAttribute('allow', 'autoplay; fullscreen; encrypted-media');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('tabindex', '-1');
+    /* sandbox without allow-top-navigation: embedded site cannot replace our UI (frame-busting). ATV is exempt (works as-is). */
+    if (!c.nosandbox) f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-presentation');
     $('loader').classList.remove('hidden');
     f.onload = function () {
       clearTimeout(frameTimer);
