@@ -15,10 +15,10 @@
   var list = [];          // flat, ordered: [{ch, cat}]
   var secStarts = [];     // item index where each section starts
   var cur = -1;
-  var hls = null, loadTimer = null, frameTimer = null, barTimer = null, toastTimer = null;
-  var menuOpen = false, triedFs = false;
+  var hls = null, loadTimer = null, frameTimer = null, toastTimer = null;
+  var menuOpen = false;
 
-  var VER = 'v8';
+  var VER = 'v9';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
@@ -61,21 +61,9 @@
   }
 
   /* ---------- bar / menu / toast ---------- */
-  function barVisible() { return !$('bar').classList.contains('off'); }
   function infoVisible() { return !$('info').classList.contains('hidden'); }
-  function showBar() {
-    $('bar').classList.remove('off');
-    clearTimeout(barTimer);
-    barTimer = setTimeout(function () {
-      if (menuOpen || infoVisible()) return;
-      hideBar();
-    }, 6000);
-  }
-  function hideBar() {
-    clearTimeout(barTimer);
-    $('bar').classList.add('off');
-    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
-  }
+  function showBar() {}   /* bar is permanent */
+
   function toast(msg, ms) {
     var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
     clearTimeout(toastTimer);
@@ -84,7 +72,6 @@
 
   function openMenu() {
     menuOpen = true;
-    showBar();
     $('menu').classList.remove('hidden');
     var items = $('panel').querySelectorAll('.item');
     var el = items[cur >= 0 ? cur : 0];
@@ -93,7 +80,6 @@
   function closeMenu() {
     menuOpen = false;
     $('menu').classList.add('hidden');
-    showBar();
     $('chBtn').focus();
   }
 
@@ -133,13 +119,12 @@
     if (c.live) playHls(c);
     else if (c.page) playFrame(c);
     else showInfo(c);
-    enterFsOnce();
+    $('chBtn').focus();
   }
   function step(d) {
     if (!list.length) return;
     var n = (cur + d + list.length) % list.length;
     select(n);
-    showBar();
     toast(list[n].ch.name, 1800);
   }
 
@@ -152,7 +137,7 @@
     f.onload = function () {
       clearTimeout(frameTimer);
       $('loader').classList.add('hidden');
-      try { window.focus(); } catch (e) {}   /* keep remote keys in our UI, not in the embedded page */
+      try { window.focus(); $('chBtn').focus(); } catch (e) {}   /* keep remote keys in our UI */
       toast('Səhifə görünmürsə: ↗ Aç düyməsi', 6000);
     };
     frameTimer = setTimeout(function () {
@@ -201,7 +186,6 @@
     h += '<button class="btn f" data-act="menu">☰ Başqa kanal</button>';
     $('infoBtns').innerHTML = h;
     $('info').classList.remove('hidden');
-    showBar();
   }
 
   /* ---------- actions ---------- */
@@ -211,27 +195,19 @@
     try { w = window.open(url, '_blank'); } catch (e) {}
     if (!w) window.location.href = url;
   }
-  function enterFsOnce() {
-    if (triedFs) return; triedFs = true;
-    toggleFs(true);
+  /* "Tam ekran" = our own frame: video fills the screen, the control pill stays in the corner. */
+  function setLayout(compact) {
+    document.body.className = compact ? 'compact' : '';
+    lsSet('ttv_layout', compact ? 'compact' : 'strip');
   }
-  function toggleFs(onlyEnter) {
-    var el = $('app'), d = document;
-    var inFs = d.fullscreenElement || d.webkitFullscreenElement;
-    var req = el.requestFullscreen || el.webkitRequestFullscreen;
-    var ex = d.exitFullscreen || d.webkitExitFullscreen;
-    try {
-      if (!inFs && req) { var p = req.call(el); if (p && p.catch) p.catch(function () {}); }
-      else if (inFs && ex && !onlyEnter) ex.call(d);
-    } catch (e) {}
-  }
+  function toggleLayout() { setLayout(document.body.className !== 'compact'); }
 
   function act(a) {
     var c = cur >= 0 ? list[cur].ch : null;
     if (a === 'menu') openMenu();
     else if (a === 'prev') step(-1);
     else if (a === 'next') step(1);
-    else if (a === 'fs') toggleFs();
+    else if (a === 'fs') toggleLayout();
     else if (a === 'open' && c) openUrl(c.page);
     else if (a === 'yt' && c) openUrl(c.yt);
     else if (a === 'alt' && c) openUrl(c.alt);
@@ -243,7 +219,7 @@
     var out = [];
     var roots = [$('bar'), $('info')];
     roots.forEach(function (r) {
-      if (r.classList.contains('hidden') || r.classList.contains('off')) return;
+      if (r.classList.contains('hidden')) return;
       Array.prototype.forEach.call(r.querySelectorAll('.f'), function (e) { if (!e.classList.contains('hidden')) out.push(e); });
     });
     return out;
@@ -281,6 +257,23 @@
     if (items[t]) { items[t].focus(); if (items[t].scrollIntoView) items[t].scrollIntoView({ block: 'center' }); }
   }
 
+  var lastOkAt = 0;
+  function handleOk() {
+    var now = new Date().getTime();
+    if (now - lastOkAt < 400) return;            /* keydown + keyup (or repeats) of one press: first wins */
+    lastOkAt = now;
+    var a = document.activeElement;
+    if (menuOpen) {
+      var i = menuItems().indexOf(a);
+      if (i < 0) i = hoverIdx >= 0 ? hoverIdx : (cur >= 0 ? cur : 0);
+      choose(i);
+    } else if (a && a.getAttribute && a.getAttribute('data-act')) {
+      act(a.getAttribute('data-act'));
+    } else {
+      $('chBtn').focus();
+    }
+  }
+
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, key = e.key;
     dbg('key ' + k + ' ' + key);
@@ -297,37 +290,31 @@
       else if (down) { e.preventDefault(); stepMenu(1); }
       else if (left) { e.preventDefault(); jumpSection(-1); }
       else if (right) { e.preventDefault(); jumpSection(1); }
-      else if (ok) {
-        e.preventDefault();
-        var i = menuItems().indexOf(document.activeElement);
-        if (i < 0) i = hoverIdx >= 0 ? hoverIdx : (cur >= 0 ? cur : 0);
-        choose(i);
-      }
+      else if (ok) { e.preventDefault(); handleOk(); }
       return;
     }
     if (chUp) { e.preventDefault(); step(-1); return; }
     if (chDn) { e.preventDefault(); step(1); return; }
-    if (back) {
-      if (barVisible() && !infoVisible()) { e.preventDefault(); hideBar(); }
-      return;                                   /* otherwise: let the browser go back / exit */
-    }
-    if (!barVisible()) {
-      e.preventDefault();
-      if (left) step(-1);
-      else if (right) step(1);
-      else if (ok || up || down) openMenu();
-      else showBar();
+    if (back) return;                            /* browser handles BACK (exit) */
+    var a = document.activeElement;
+    if (!(a && a.classList && a.classList.contains('f'))) {
+      if (up || down || left || right || ok) { e.preventDefault(); $('chBtn').focus(); }   /* focus was lost: take it back */
       return;
     }
-    showBar();
     if (up || down || left || right) { e.preventDefault(); move(up ? 'U' : down ? 'D' : left ? 'L' : 'R'); }
-    else if (ok) {
-      e.preventDefault();
-      var a = document.activeElement;
-      if (a && a.getAttribute && a.getAttribute('data-act')) act(a.getAttribute('data-act'));
-      else $('chBtn').focus();
-    }
+    else if (ok) { e.preventDefault(); handleOk(); }
   });
+
+  document.addEventListener('keyup', function (e) {
+    /* some TV browsers deliver OK only as keyup */
+    if (e.keyCode === 13 || e.keyCode === 23 || e.key === 'Enter') handleOk();
+  });
+
+  /* An embedded page may grab the remote's focus. Take it back so the bar always answers. */
+  setInterval(function () {
+    var a = document.activeElement;
+    if (a && a.tagName === 'IFRAME') { try { window.focus(); $('chBtn').focus(); } catch (e) {} }
+  }, 1500);
 
   var hoverIdx = -1;
   function itemOf(t) {
@@ -346,14 +333,6 @@
     var it = itemOf(e.target);
     if (it && menuOpen) choose(parseInt(it.getAttribute('data-i'), 10));
   });
-  document.addEventListener('keyup', function (e) {
-    /* some TV browsers deliver OK only as keyup */
-    var ok = e.keyCode === 13 || e.keyCode === 23 || e.key === 'Enter';
-    if (ok && menuOpen) {
-      var i = menuItems().indexOf(document.activeElement);
-      if (i >= 0) choose(i);
-    }
-  });
   document.addEventListener('click', function (e) {
     var t = e.target;
     dbg('click ' + (t && t.tagName));
@@ -364,16 +343,15 @@
       if (t.getAttribute('data-act')) { act(t.getAttribute('data-act')); return; }
       t = t.parentNode;
     }
-    showBar();
   });
 
   /* ---------- boot ---------- */
   function start(channels) {
     buildList(channels);
     renderMenu();
+    setLayout(lsGet('ttv_layout') !== 'strip');
     var last = lsGet(LS_LAST), idx = -1;
     list.forEach(function (it, i) { if (it.ch.id === last) idx = i; });
-    showBar();
     if (idx >= 0) { select(idx); $('chBtn').focus(); }
     else if (list.length) openMenu();
     else showInfo({ name: 'Taube TV', note: '' }, 'Kanal siyahısı yüklənmədi. Səhifəni yeniləyin.');

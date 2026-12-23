@@ -27,3 +27,9 @@ Vanilla HTML/CSS/JS Smart TV portalı. Framework və build addımı yoxdur.
 - İframe-də açılan səhifənin içindəki "Canlı" düyməsinə pultla basmaq mümkün olmaya bilər, çünki pult düymələri bizim interfeysdə qalır. Belə saytlarda ↗ Aç istifadə edin.
 - Sayt iframe-i qadağan edirsə (X-Frame-Options/CSP), proqram bunu aşkar edə bilmir.
 - Real Taube TV testi edilməyib. Plan: `TEST_PLAN.md`.
+
+## v9 interfeys
+- Yuxarı sol küncdə daimi kiçik panel: `☰ Kanal ▾`, ◀ ▶, ↗ Aç, ⛶.
+- OK basıb dropdown açılır, kanal seçilir; baxış pəncərəsindən çıxmaq lazım deyil.
+- ⛶ düyməsi iki rejim arasında keçir: kompakt (tam ekran + kiçik panel) və zolaq (üstdə 7% panel).
+- Sağ aşağıda `v9` yazısı görünür (versiya yoxlaması).
