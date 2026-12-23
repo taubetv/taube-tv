@@ -4,67 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taube TV</title>
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div id="app">
 
-  <!-- HOME -->
-  <section id="home" class="screen">
-    <header class="top"><h1>TAUBE <b>TV</b></h1><span id="clock"></span></header>
-    <div class="cards" id="cards"></div>
-    <div class="row" id="homeBtns">
-      <button class="btn f" data-act="favs">★ Favoritlər</button>
-      <button class="btn f" data-act="recent">⟲ Son baxılan</button>
-      <button class="btn f" data-act="search">⌕ Axtarış</button>
-      <button class="btn f" data-act="mode" id="modeBtn">⚙ Açılış</button>
-    </div>
-    <p class="hint">▲ ▼ ◀ ▶ hərəkət · OK seç · BACK geri</p>
-  </section>
+  <!-- Player area: only one of video / iframe / info is shown at a time -->
+  <video id="video" playsinline autoplay></video>
+  <div id="stage"></div>
 
-  <!-- GRID -->
-  <section id="grid" class="screen hidden">
-    <header class="top"><button class="btn f" data-act="back" id="gridBack">← Geri</button><h2 id="gridTitle"></h2><span id="gridCount"></span></header>
-    <div class="tabs" id="tabs"></div>
-    <div class="chan-grid" id="chanGrid"></div>
-  </section>
+  <div id="info" class="hidden">
+    <h2 id="infoTitle"></h2>
+    <p id="infoMsg"></p>
+    <div class="row" id="infoBtns"></div>
+  </div>
 
-  <!-- PLAYER -->
-  <section id="player" class="screen hidden">
-    <video id="video" playsinline autoplay></video>
-    <iframe id="frame" class="hidden" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
-    <div id="pagebox" class="center hidden">
-      <h3 id="pbName"></h3>
-      <p id="pbMsg"></p>
-      <div class="row" id="pbBtns">
-        <button class="btn f" data-act="gopage" id="bGo">🌐 Rəsmi səhifəni aç</button>
-        <button class="btn f" data-act="goyt" id="bYt">▶ YouTube canlı</button>
-        <button class="btn f" data-act="iframe" id="bFrame">▣ Pəncərədə aç (təcrübi)</button>
-        <button class="btn f" data-act="goalt" id="bAlt">▶ Pulsuz məzmun</button>
-        <button class="btn f" data-act="gosite" id="bSite">⌂ Rəsmi sayt</button>
-        <button class="btn f" data-act="back">← Geri</button>
-      </div>
-    </div>
-    <div id="loader" class="center hidden"><div class="spin"></div><p>Yüklənir…</p></div>
-    <div id="error" class="center hidden">
-      <p id="errMsg"></p>
-      <div class="row">
-        <button class="btn f" data-act="retry">↻ Yenidən cəhd</button>
-        <button class="btn f" data-act="openpage" id="pageBtn">🌐 Rəsmi səhifəni aç</button>
-        <button class="btn f" data-act="back">← Geri</button>
-      </div>
-    </div>
-    <div id="osd" class="osd">
-      <span id="osdName"></span>
-      <span class="osd-btns">
-        <button class="btn f" data-act="fav" id="favBtn">☆</button>
-        <button class="btn f" data-act="fs">⛶ Tam ekran</button>
-        <button class="btn f" data-act="back">← Geri</button>
-      </span>
-    </div>
-  </section>
+  <div id="loader" class="hidden"><div class="spin"></div></div>
 
+  <!-- Top bar -->
+  <div id="bar">
+    <button class="btn f" id="chBtn" data-act="menu">☰ <span id="chName">Kanal seç</span> ▾</button>
+    <button class="btn f" data-act="prev" title="Əvvəlki kanal">◀</button>
+    <button class="btn f" data-act="next" title="Növbəti kanal">▶</button>
+    <span class="spacer"></span>
+    <span id="tag" class="tag"></span>
+    <button class="btn f hidden" id="ytBtn" data-act="yt">▶ YouTube</button>
+    <button class="btn f hidden" id="openBtn" data-act="open">↗ Aç</button>
+    <button class="btn f" data-act="fs">⛶</button>
+  </div>
+
+  <!-- Channel dropdown -->
+  <div id="menu" class="hidden">
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
 </div>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
