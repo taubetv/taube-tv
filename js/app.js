@@ -18,7 +18,7 @@
   var hls = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v10';
+  var VER = 'v11';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
@@ -352,6 +352,13 @@
     buildList(channels);
     renderMenu();
     setLayout(lsGet('ttv_layout') !== 'strip');
+    var m = /[?&]src=([^&]+)/.exec(location.search);   /* test only: ?src=<encoded .m3u8>, nothing is stored */
+    if (m) {
+      try {
+        var u = decodeURIComponent(m[1]);
+        if (/^https:\/\//.test(u)) { $('chName').textContent = 'Test yayımı'; playHls({ name: 'Test yayımı', live: u, id: 'test' }); $('chBtn').focus(); return; }
+      } catch (e) {}
+    }
     var last = lsGet(LS_LAST), idx = -1;
     list.forEach(function (it, i) { if (it.ch.id === last) idx = i; });
     if (idx >= 0) { select(idx); $('chBtn').focus(); }
