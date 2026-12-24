@@ -20,11 +20,11 @@
    "name": "İctimai TV",
    "cat": "az",
    "status": "PAGE",
-   "live": "",
+   "live": "https://live.itv.az/itv.m3u8?bandwidth=3900&shift=0",
    "page": "https://itv.az",
    "site": "",
    "alt": "",
-   "note": "Rəsmi sayt açılır, canlı yayım saytdakı 'Canlı' bölməsindədir (istifadəçi notebook-da yoxlayıb; televizorda yoxlanmayıb).",
+   "note": "Rəsmi live.itv.az HLS linki (istifadəçi tərəfindən verilib). TV-də yoxlanmayıb. Açılmasa rəsmi səhifə düyməsi var.",
    "logo": "",
    "checked": "2026-12-19",
    "yt": ""
