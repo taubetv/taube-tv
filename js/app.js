@@ -18,7 +18,7 @@
   var hls = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v12';
+  var VER = 'v13';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
@@ -112,7 +112,6 @@
     $('chName').textContent = c.name;
     var tg = $('tag'); tg.textContent = kindTxt(c); tg.className = 'tag ' + kind(c);
     $('ytBtn').classList.toggle('hidden', !c.yt);
-    $('openBtn').classList.toggle('hidden', !c.page);
     var items = $('panel').querySelectorAll('.item');
     for (var k = 0; k < items.length; k++) items[k].classList.toggle('cur', k === i);
 
@@ -169,7 +168,10 @@
       fail(c, 'Bu brauzer HLS dəstəkləmir.');
     }
   }
-  function safePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function safePlay(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { try { v.muted = true; v.play(); toast('Səs avtomatik söndürüldü, pultdan səsi açın', 4000); } catch (e) {} });
+  }
 
   function fail(c, msg) {
     var keepIdx = cur;
