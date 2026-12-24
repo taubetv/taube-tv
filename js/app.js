@@ -18,7 +18,7 @@
   var hls = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v13';
+  var VER = 'v14';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };

@@ -21,7 +21,7 @@
    "cat": "az",
    "status": "PAGE",
    "live": "https://live.itv.az/itv.m3u8?bandwidth=3900&shift=0",
-   "page": "https://itv.az",
+   "page": "https://live.itv.az/",
    "site": "",
    "alt": "",
    "note": "Rəsmi live.itv.az HLS linki (istifadəçi tərəfindən verilib). TV-də yoxlanmayıb. Açılmasa rəsmi səhifə düyməsi var.",
@@ -382,6 +382,58 @@
    "checked": "2026-12-19",
    "section": "Pulsuz elmi/sənədli",
    "yt": ""
+  },
+  {
+   "id": "tr-now",
+   "name": "NOW",
+   "cat": "tr",
+   "status": "PAGE",
+   "live": "",
+   "page": "https://www.nowtv.com.tr/canli-yayin",
+   "site": "",
+   "alt": "",
+   "note": "Rəsmi canlı yayım səhifəsi (ünvan yoxlanmayıb). Verilən HLS linki müvəqqəti imzalıdır, əlavə edilmədi.",
+   "logo": "",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "tr-atv",
+   "name": "ATV (Türkiyə)",
+   "cat": "tr",
+   "status": "PAGE",
+   "live": "",
+   "page": "https://www.atv.com.tr/canli-yayin",
+   "site": "",
+   "alt": "",
+   "note": "Rəsmi canlı yayım səhifəsi (ünvan yoxlanmayıb). Verilən HLS linki müvəqqəti imzalıdır, əlavə edilmədi.",
+   "logo": "",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "tr-show",
+   "name": "Show TV",
+   "cat": "tr",
+   "status": "PAGE",
+   "live": "",
+   "page": "https://www.showtv.com.tr/canli-yayin",
+   "site": "",
+   "alt": "",
+   "note": "Rəsmi canlı yayım səhifəsi (ünvan yoxlanmayıb). Verilən HLS linkinin müddəti bitib, əlavə edilmədi.",
+   "logo": "",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "tr-trt1",
+   "name": "TRT 1",
+   "cat": "tr",
+   "status": "PAGE",
+   "live": "",
+   "page": "https://www.tabii.com/tr/watch/live/trt1",
+   "site": "",
+   "alt": "",
+   "note": "TRT-nin rəsmi tabii platforması. Giriş və ya DRM tələb edə bilər, yoxlanmayıb.",
+   "logo": "",
+   "checked": "2026-12-24"
   }
  ]
 }
