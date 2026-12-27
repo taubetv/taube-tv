@@ -71,3 +71,9 @@ body.compact #bar{width:auto;flex-wrap:nowrap;align-items:center}
 body.compact #chBtn{flex:0 1 auto;max-width:17vw}
 #clock{display:none}
 body.compact #clock{display:block;order:0;flex:0 0 auto;margin-left:.8vw;padding:0 .8vw;font-size:3.2vh;font-weight:700;letter-spacing:.15vw;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;border-left:.2vh solid #3a3a45;border-top:0;white-space:nowrap}
+
+/* v19: transparent panel, name and clock share one color */
+body.compact #bar{background:transparent!important;border-color:rgba(255,255,255,.35)}
+body.compact #chBtn{background:transparent;color:var(--acc);text-shadow:0 0 .6vh #000,0 0 1.2vh #000}
+body.compact #clock{color:var(--acc);text-shadow:0 0 .6vh #000,0 0 1.2vh #000;border-left-color:rgba(255,255,255,.35)}
+body.compact #chBtn:focus{background:rgba(0,0,0,.55)}
