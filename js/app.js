@@ -18,7 +18,7 @@
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v15';
+  var VER = 'v16';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
@@ -139,11 +139,11 @@
       clearTimeout(frameTimer);
       $('loader').classList.add('hidden');
       try { window.focus(); $('chBtn').focus(); } catch (e) {}   /* keep remote keys in our UI */
-      toast('Səhifə görünmürsə: ↗ Aç düyməsi', 6000);
+      toast('Səhifədəki «Canlı» düyməsini seçin', 5000);
     };
     frameTimer = setTimeout(function () {
       $('loader').classList.add('hidden');
-      toast('Səhifə cavab vermir. ↗ Aç düyməsini yoxlayın.', 8000);
+      toast('Səhifə cavab vermir. Başqa kanal seçin.', 8000);
     }, 12000);
     $('stage').appendChild(f);
     f.src = c.page;
@@ -213,6 +213,15 @@
     if (!w) window.location.href = url;
   }
   /* "Tam ekran" = our own frame: video fills the screen, the control pill stays in the corner. */
+  /* Baku time = UTC+4 (no DST), computed from UTC so it does not depend on the TV's own timezone setting */
+  function startClock() {
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var d = new Date(Date.now() + 4 * 3600 * 1000);
+      $('clock').textContent = two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()) + ':' + two(d.getUTCSeconds());
+    }
+    tick(); setInterval(tick, 1000);
+  }
   function setLayout(compact) {
     document.body.className = compact ? 'compact' : '';
     lsSet('ttv_layout', compact ? 'compact' : 'strip');
@@ -366,7 +375,7 @@
   function start(channels) {
     buildList(channels);
     renderMenu();
-    setLayout(lsGet('ttv_layout') !== 'strip');
+    setLayout(true); startClock();
     var m = /[?&]src=([^&]+)/.exec(location.search);   /* test only: ?src=<encoded .m3u8>, nothing is stored */
     if (m) {
       try {

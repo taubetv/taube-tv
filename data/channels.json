@@ -27,7 +27,8 @@
    "note": "Rəsmi canlı səhifə (live.itv.az), istifadəçi notebookda yoxlayıb. HLS linki 1 dəqiqədən sonra donduğu üçün çıxarıldı. TV-də yoxlanmayıb.",
    "logo": "",
    "checked": "2026-12-19",
-   "yt": ""
+   "yt": "",
+   "nosandbox": true
   },
   {
    "id": "az-atv",
@@ -426,12 +427,12 @@
    "id": "tr-trt1",
    "name": "TRT 1",
    "cat": "tr",
-   "status": "PAGE",
+   "status": "UNAVAILABLE",
    "live": "",
    "page": "https://www.tabii.com/tr/watch/live/trt1?trackId=150002",
    "site": "",
    "alt": "",
-   "note": "TRT-nin rəsmi tabii platforması. Giriş və ya DRM tələb edə bilər, yoxlanmayıb.",
+   "note": "tabii platforması çərçivədə açılmır (error). Giriş/DRM tələb edə bilər. Rəsmi səhifə düyməsi ilə açıla bilər.",
    "logo": "",
    "checked": "2026-12-24"
   }

@@ -65,3 +65,9 @@ body.compact #chBtn{font-size:2.4vh;min-width:0;max-width:24vw;overflow:hidden;t
 .panel{top:9vh;bottom:auto;left:1.2vw;max-height:calc(100% - 11vh);border-radius:1.6vh;border:.3vh solid #33333d}
 #info{padding-top:4vh}
 @media (max-width:900px){body.compact #chBtn{max-width:40vw}.panel{width:94vw;left:3vw}}
+
+/* v16: fixed-width pill with Baku clock row */
+body.compact #bar{width:27vw;flex-wrap:wrap;justify-content:flex-start}
+body.compact #chBtn{flex:1 1 auto;max-width:none}
+#clock{display:none}
+body.compact #clock{display:block;order:9;flex:0 0 100%;text-align:center;font-size:3.6vh;font-weight:700;letter-spacing:.25vw;line-height:1.1;padding:.4vh 0 .2vh;color:var(--acc);font-variant-numeric:tabular-nums;border-top:.2vh solid #30303a;margin-top:.4vh}
