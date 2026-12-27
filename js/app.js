@@ -15,10 +15,10 @@
   var list = [];          // flat, ordered: [{ch, cat}]
   var secStarts = [];     // item index where each section starts
   var cur = -1;
-  var hls = null, loadTimer = null, frameTimer = null, toastTimer = null;
+  var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v14';
+  var VER = 'v15';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
@@ -85,7 +85,7 @@
 
   /* ---------- playback ---------- */
   function stop() {
-    clearTimeout(loadTimer); clearTimeout(frameTimer);
+    clearTimeout(loadTimer); clearTimeout(frameTimer); clearInterval(stallTimer);
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
     var v = $('video');
     try { v.pause(); } catch (e) {}
@@ -154,6 +154,19 @@
     v.classList.remove('hidden');
     $('loader').classList.remove('hidden');
     v.onplaying = function () { clearTimeout(loadTimer); $('loader').classList.add('hidden'); };
+    /* stall watchdog: if playback position does not advance for ~10 s, reload the stream */
+    var lastT = -1, stuck = 0;
+    clearInterval(stallTimer);
+    stallTimer = setInterval(function () {
+      if (v.paused || v.classList.contains('hidden')) return;
+      if (v.currentTime === lastT) {
+        if (++stuck >= 2) {
+          stuck = 0; toast('Yayım donub, yenidən qoşulur…', 3000);
+          if (hls) { try { hls.stopLoad(); hls.startLoad(); } catch (e) {} }
+          else { v.src = c.live; v.load(); safePlay(v); }
+        }
+      } else { stuck = 0; lastT = v.currentTime; }
+    }, 5000);
     v.onerror = function () { fail(c, 'Video xətası (codec/CORS/şəbəkə).'); };
     loadTimer = setTimeout(function () { fail(c, 'Yayım 15 saniyə ərzində açılmadı.'); }, 15000);
     if (v.canPlayType('application/vnd.apple.mpegurl')) {
