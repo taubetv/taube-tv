@@ -18,10 +18,10 @@
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v16';
+  var VER = 'v17';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
-  window.onerror = function (m) { dbg('XƏTA: ' + m); return false; };
+  window.onerror = function (m, src, ln, col) { dbg('XƏTA: ' + m + ' @' + String(src || '').split('/').pop() + ':' + ln + ':' + col); return false; };
   function choose(i) {
     var now = new Date().getTime();
     if (i === lastChooseIdx && now - lastChoose < 600) return;   /* click + key + mouseup of one press: take the first */
