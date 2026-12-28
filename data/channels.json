@@ -56,8 +56,7 @@
    "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi və embed icazəsi yoxlanmayıb; TV-də yoxlanmayıb.",
    "logo": "",
    "checked": "2026-12-27",
-   "nosandbox": true,
-   "yt": "https://www.youtube.com/watch?v=VbMVh23QRao"
+   "nosandbox": true
   },
   {
    "id": "tr-now",
@@ -71,8 +70,7 @@
    "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi və embed icazəsi yoxlanmayıb; TV-də yoxlanmayıb.",
    "logo": "",
    "checked": "2026-12-27",
-   "nosandbox": true,
-   "yt": "https://www.youtube.com/watch?v=Src56IfFFzQ"
+   "nosandbox": true
   },
   {
    "id": "tr-star",
@@ -86,8 +84,7 @@
    "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi və embed icazəsi yoxlanmayıb; TV-də yoxlanmayıb.",
    "logo": "",
    "checked": "2026-12-27",
-   "nosandbox": true,
-   "yt": "https://www.youtube.com/watch?v=82O6yOy_XwE"
+   "nosandbox": true
   },
   {
    "id": "tr-show",
@@ -101,8 +98,7 @@
    "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi və embed icazəsi yoxlanmayıb; TV-də yoxlanmayıb.",
    "logo": "",
    "checked": "2026-12-27",
-   "nosandbox": true,
-   "yt": "https://www.youtube.com/watch?v=Y3vGHFrsqrs"
+   "nosandbox": true
   },
   {
    "id": "world-natgeo-yt",
@@ -116,8 +112,7 @@
    "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi və embed icazəsi yoxlanmayıb; TV-də yoxlanmayıb. Rəsmi kanal olub-olmadığı təsdiqlənməyib.",
    "logo": "",
    "checked": "2026-12-27",
-   "nosandbox": true,
-   "yt": "https://www.youtube.com/watch?v=MiQe9ob9aDc"
+   "nosandbox": true
   },
   {
    "id": "world-cam",
@@ -131,8 +126,7 @@
    "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi və embed icazəsi yoxlanmayıb; TV-də yoxlanmayıb.",
    "logo": "",
    "checked": "2026-12-27",
-   "nosandbox": true,
-   "yt": "https://www.youtube.com/watch?v=EFum1rGUdkk"
+   "nosandbox": true
   }
  ]
 }
