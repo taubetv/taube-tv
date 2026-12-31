@@ -18,7 +18,7 @@
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v28';
+  var VER = 'v29';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m, src, ln, col) { dbg('XƏTA: ' + m + ' @' + String(src || '').split('/').pop() + ':' + ln + ':' + col); return false; };
@@ -169,17 +169,34 @@
     }, 1000);
     v.onerror = function () { fail(c, 'Video xətası (codec/CORS/şəbəkə).'); };
     loadTimer = setTimeout(function () { fail(c, 'Yayım 15 saniyə ərzində açılmadı.'); }, 15000);
-    if (v.canPlayType('application/vnd.apple.mpegurl')) {
-      v.src = c.live; safePlay(v);
-    } else if (window.Hls && window.Hls.isSupported()) {
+    var nativeOk = !!v.canPlayType('application/vnd.apple.mpegurl');
+    function playNative() { v.src = c.live; safePlay(v); }
+    function playJs() {
+      /* hls.js lets us cap the rendition: this TV's hardware decoder fails on 1080p H.264 (MediaCodec error 4003) */
+      var maxH = c.maxh || 720;
       hls = new window.Hls({ maxBufferLength: 20, maxMaxBufferLength: 30, backBufferLength: 10 });
-      hls.on(window.Hls.Events.ERROR, function (e, d) { if (d.fatal) fail(c, 'HLS xətası: ' + d.details); });
+      hls.on(window.Hls.Events.ERROR, function (e, d) {
+        if (!d.fatal) return;
+        if (nativeOk && !c._nat) { c._nat = true; try { hls.destroy(); } catch (x) {} hls = null; playNative(); return; }
+        fail(c, 'HLS xətası: ' + d.details);
+      });
+      hls.on(window.Hls.Events.MANIFEST_PARSED, function (ev, data) {
+        var lv = data.levels || [], best = -1, i;
+        for (i = 0; i < lv.length; i++) { if (lv[i].height && lv[i].height <= maxH && (best < 0 || lv[i].bitrate > lv[best].bitrate)) best = i; }
+        if (best < 0) { best = 0; for (i = 1; i < lv.length; i++) { if (lv[i].height && lv[i].height < (lv[best].height || 99999)) best = i; } }
+        if (lv.length > 1) { hls.autoLevelCapping = best; hls.startLevel = best; hls.currentLevel = best; }
+        safePlay(v);
+      });
       hls.loadSource(c.live);
       hls.attachMedia(v);
-      hls.on(window.Hls.Events.MANIFEST_PARSED, function () { safePlay(v); });
-    } else {
+    }
+    function go(tries) {
+      if (window.Hls && window.Hls.isSupported() && !c.native) return playJs();
+      if (!window.Hls && hlsLoading && tries < 12) return setTimeout(function () { go(tries + 1); }, 250);
+      if (nativeOk) return playNative();
       fail(c, 'Bu brauzer HLS dəstəkləmir.');
     }
+    go(0);
   }
   function safePlay(v) {
     var p = v.play();
@@ -403,12 +420,12 @@
     x.send();
   }
 
-  /* hls.js is loaded only when native HLS is unavailable */
+  /* hls.js is always loaded (resolution cap); native HLS stays as fallback */
+  var hlsLoading = true;
   (function () {
-    var v = document.createElement('video');
-    if (!v.canPlayType('application/vnd.apple.mpegurl')) {
-      var s = document.createElement('script'); s.src = 'js/vendor/hls.light.min.js'; document.head.appendChild(s);
-    }
+    var s = document.createElement('script'); s.src = 'js/vendor/hls.light.min.js';
+    s.onload = s.onerror = function () { hlsLoading = false; };
+    document.head.appendChild(s);
   })();
 
   boot();
