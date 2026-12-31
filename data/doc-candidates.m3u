@@ -1,0 +1,57 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="WildEarth.za@SD" tvg-country="ZA" tvg-language="eng" group-title="Nature & Wildlife",WildEarth
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01290-wildearth-oando/playlist.m3u8
+#EXTINF:-1 tvg-id="WildEarth.za@SD" tvg-country="ZA" tvg-language="eng" group-title="Nature & Wildlife",WildEarth - CloudFront
+https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8
+#EXTINF:-1 tvg-id="TerraMaterWILD.de@German" tvg-country="DE" tvg-language="deu" group-title="Nature & Wildlife",Terra Mater WILD
+https://53ff3982.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9UZXJyYU1hdGVyV2lsZF9ITFM/playlist.m3u8
+#EXTINF:-1 tvg-id="BBC Earth.uk@US" tvg-country="UK" tvg-language="eng" group-title="Nature & Wildlife",BBC Earth - Vizio
+https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="BBC Earth.uk@US" tvg-country="UK" tvg-language="eng" group-title="Nature & Wildlife",BBC Earth - Xumo
+https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8
+#EXTINF:-1 tvg-id="CGTNDocumentary.cn@SD" tvg-country="CN" tvg-language="eng" group-title="Documentary",CGTN Documentary - Rakuten
+https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8
+#EXTINF:-1 tvg-id="CGTNDocumentary.cn@SD" tvg-country="CN" tvg-language="eng" group-title="Documentary",CGTN Documentary - Official CGTN
+https://english-livebkali.cgtn.com/live/doccgtn.m3u8
+#EXTINF:-1 tvg-id="CGTNDocumentary.cn@SD" tvg-country="CN" tvg-language="eng" group-title="Documentary",CGTN Documentary - Akamai
+https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8
+#EXTINF:-1 tvg-id="CuriosityNOW.de@EN" tvg-country="DE" tvg-language="eng" group-title="Science & Documentary",Curiosity NOW
+https://amg00170-amg00170c4-samsung-gb-4232.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="CuriosityNOW.de@EN" tvg-country="DE" tvg-language="eng" group-title="Science & Documentary",Curiosity NOW - Wurl
+https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8
+#EXTINF:-1 tvg-id="HistoryHit.uk@SD" tvg-country="UK" tvg-language="eng" group-title="History",History Hit - Plex
+https://lds-timeline-plex.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="HistoryHit.uk@SD" tvg-country="UK" tvg-language="eng" group-title="History",History Hit - Rakuten
+https://lds-timeline-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="INWILD.nl@SD" tvg-country="NL" tvg-language="eng" group-title="Nature & Wildlife",INWILD - Stirr
+https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="INWILD.nl@SD" tvg-country="NL" tvg-language="eng" group-title="Nature & Wildlife",INWILD - Samsung UK
+https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-id="NatureTime.ca@ES" tvg-country="CA" tvg-language="spa" group-title="Nature & Wildlife",NatureTime - Spanish
+https://amg00090-amgnaturetimeemea-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="NatureTime.ca@AU" tvg-country="CA" tvg-language="eng" group-title="Nature & Wildlife",NatureTime - Samsung Australia
+https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8
+#EXTINF:-1 tvg-id="NatureTime.ca@UK" tvg-country="CA" tvg-language="eng" group-title="Nature & Wildlife",NatureTime - Samsung UK
+https://amg01515-amg01515c43-samsung-gb-9038.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="LovePets.ca@US" tvg-country="CA" tvg-language="eng" group-title="Pets & Animals",Love Pets - CloudFront
+https://d31r8y66tn175.cloudfront.net/Love_Pets.m3u8
+#EXTINF:-1 tvg-id="LovePets.ca@US" tvg-country="CA" tvg-language="eng" group-title="Pets & Animals",Love Pets - Samsung UK
+https://amg01576-blueskyeenterta-lovepetsemea-samsunguk-32fso.amagi.tv/playlist/amg01576-blueskyeenterta-lovepetsemea-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-id="LoveThePlanet.es@EN" tvg-country="ES" tvg-language="eng" group-title="Nature & Environment",Love The Planet
+https://amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk-apopw.amagi.tv/playlist/amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-id="MagellanTVNow.us@SD" tvg-country="US" tvg-language="eng" group-title="Documentary",MagellanTV Now - Samsung Australia
+https://amg00376-magellan-amg00376c5-samsung-au-1708.playouts.now.amagi.tv/playlist/amg00376-magellantv-magellantvnowww-samsungau/playlist.m3u8
+#EXTINF:-1 tvg-id="MagellanTVNow.us@SD" tvg-country="US" tvg-language="eng" group-title="Documentary",MagellanTV Now - Samsung New Zealand
+https://amg00376-magellan-amg00376c5-samsung-nz-1714.playouts.now.amagi.tv/playlist/amg00376-magellantv-magellantvnowww-samsungnz/playlist.m3u8
+#EXTINF:-1 tvg-id="DocuBayTV.in@SD" tvg-country="IN" tvg-language="eng" group-title="Documentary",DocuBay TV
+https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8
+#EXTINF:-1 tvg-id="DocumentaryPlus.us@US" tvg-country="US" tvg-language="eng" group-title="Documentary",Documentary+
+https://d1kx9y4yhe8h6h.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="AdventureEarth.de@SD" tvg-country="DE" tvg-language="eng" group-title="Nature & Travel",Adventure Earth - MediaTailor
+https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8
+#EXTINF:-1 tvg-id="AutenticHistory.de@SD" tvg-country="DE" tvg-language="eng" group-title="History",Autentic History
+https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8
+#EXTINF:-1 tvg-id="WaterBear.ch@SD" tvg-country="CH" tvg-language="eng" group-title="Nature & Environment",WaterBear
+https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-id="wedotvBigStories.ch@INT" tvg-country="CH" tvg-language="eng;deu;ita" group-title="Documentary",wedotv Big Stories
+https://amg00735-videosolutionsa-wedobigdocs-ono-0urlz.amagi.tv/playlist/amg00735-videosolutionsa-wedobigdocs-ono/playlist.m3u8

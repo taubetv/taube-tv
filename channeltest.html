@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taube TV - kanal yoxlayıcı</title>
+<style>
+body{background:#111;color:#ddd;font:15px/1.4 Arial,sans-serif;margin:12px}
+h2{color:#e8b04b;margin:4px 0}
+button{background:#e8b04b;color:#111;border:0;border-radius:6px;padding:10px 14px;font-size:15px;margin:4px 6px 4px 0}
+table{border-collapse:collapse;width:100%;margin-top:8px}td,th{border-bottom:1px solid #333;padding:5px 6px;text-align:left;vertical-align:top;font-size:13px}
+.ok{color:#4caf50;font-weight:700}.fail{color:#ef5350}.run{color:#e8b04b}
+textarea{width:100%;height:160px;background:#1b1b1b;color:#ddd;border:1px solid #444;font:12px monospace}
+video{width:240px;height:135px;background:#000;float:right}
+small{color:#999}
+</style></head><body>
+<video id="v" muted playsinline></video>
+<h2>Kanal yoxlayıcı</h2>
+<small>Bu səhifə hər axını sizin cihazda (şəbəkəniz, ölkəniz, brauzeriniz) açıb oynadığını yoxlayır. Nəticə yalnız bu cihaz üçün keçərlidir. Əlavə olunmuş kanalı TV-də də yoxlayın.</small><br>
+<label><input type="checkbox" id="stab"> Sabitlik testi (hər kanala +20 san., donmanı tutur)</label><br>
+<button id="go">Hamısını yoxla</button><button id="cp" disabled>İşləyənləri kopyala (JSON)</button>
+<div id="sum"></div>
+<table id="t"><tr><th>#</th><th>Kanal</th><th>Domen</th><th>Nəticə</th></tr></table>
+<h3>İşləyənlər (channels.json üçün)</h3><textarea id="out" readonly></textarea>
+<script src="js/vendor/hls.light.min.js"></script>
+<script>
+(function(){
+  var v=document.getElementById('v'),T=document.getElementById('t'),OUT=document.getElementById('out'),SUM=document.getElementById('sum');
+  var list=[],results=[],hls=null;
+  function host(u){var m=/^https?:\/\/([^\/]+)/.exec(u);return m?m[1]:u;}
+  function parse(txt){var L=txt.split(/\r?\n/),r=[];for(var i=0;i<L.length;i++){if(L[i].indexOf('#EXTINF')===0){var n=L[i].replace(/^.*,/,'').trim(),g=/group-title="([^"]*)"/.exec(L[i]);r.push({name:n,group:g?g[1]:'',url:(L[i+1]||'').trim()});}}return r;}
+  function row(i,c){var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'</td><td>'+c.name+'</td><td><small>'+host(c.url)+'</small></td><td class="run">gözləyir</td>';T.appendChild(tr);return tr.cells[3];}
+  function stop(){try{if(hls){hls.destroy();hls=null;}}catch(e){}v.pause();v.removeAttribute('src');v.load();}
+  function testOne(c,stable,cb){
+    var done=false,t0=Date.now(),started=false,lastT=0,err='';
+    function fin(ok,why){if(done)return;done=true;clearInterval(iv);stop();cb(ok,why);}
+    v.muted=true;
+    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.url;v.play();}
+    else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play();});
+      hls.on(Hls.Events.ERROR,function(e,d){err=d.details;if(d.fatal)fin(false,'xəta: '+d.details+(d.response?' (HTTP '+d.response.code+')':''));});}
+    else return fin(false,'HLS dəstəklənmir');
+    v.onerror=function(){fin(false,'video xətası '+(v.error?v.error.code:''));};
+    var stableFrom=0,iv=setInterval(function(){
+      var now=Date.now();
+      if(!started){
+        if(v.currentTime>1.5&&!v.paused){started=true;lastT=v.currentTime;stableFrom=now;if(!stable)return fin(true,v.videoWidth+'x'+v.videoHeight);}
+        else if(now-t0>14000)return fin(false,'14 san.-də açılmadı'+(err?' ('+err+')':''));
+      }else if(stable){
+        if(v.currentTime<=lastT+0.2&&now-stableFrom>6000)return fin(false,'donub ('+Math.round((now-t0)/1000)+' san.)');
+        if(v.currentTime>lastT+0.2){lastT=v.currentTime;stableFrom=now;}
+        if(now-t0>34000)return fin(true,v.videoWidth+'x'+v.videoHeight+', 20 san. stabil');
+      }
+    },500);
+  }
+  function entryJson(c,i){return {id:'doc-'+(i+1)+'-'+c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:c.name,cat:'world',status:'PAGE',live:c.url,page:'',site:'',alt:'',note:'Sınaqdan keçib ('+new Date().toISOString().slice(0,10)+', bu cihaz). Mənbə: icma siyahısı (iptv-org/Doubo). Rəsmi icazə təsdiqlənməyib.',logo:'',checked:new Date().toISOString().slice(0,10)};}
+  function render(){var ok=[],n=0;for(var i=0;i<results.length;i++){if(results[i]&&results[i].ok){n++;ok.push(entryJson(list[i],i));}}
+    OUT.value=JSON.stringify(ok,null,1);SUM.textContent='Yoxlanıb: '+results.filter(Boolean).length+'/'+list.length+' · İşləyən: '+n;document.getElementById('cp').disabled=!n;}
+  document.getElementById('cp').onclick=function(){OUT.select();try{document.execCommand('copy');}catch(e){}};
+  document.getElementById('go').onclick=function(){
+    this.disabled=true;var stable=document.getElementById('stab').checked,i=0,cells=[];
+    T.innerHTML='<tr><th>#</th><th>Kanal</th><th>Domen</th><th>Nəticə</th></tr>';results=[];
+    for(var k=0;k<list.length;k++)cells.push(row(k,list[k]));
+    (function next(){if(i>=list.length){document.getElementById('go').disabled=false;return;}
+      var idx=i++;cells[idx].textContent='yoxlanılır...';
+      testOne(list[idx],stable,function(ok,why){results[idx]={ok:ok,why:why};cells[idx].className=ok?'ok':'fail';cells[idx].textContent=(ok?'İŞLƏYİR ':'İŞLƏMİR ')+why;render();setTimeout(next,300);});
+    })();
+  };
+  var x=new XMLHttpRequest();x.open('GET','data/doc-candidates.m3u?'+Date.now());x.onload=function(){list=parse(x.responseText);SUM.textContent=list.length+' kanal yükləndi. "Hamısını yoxla" düyməsinə basın.';};x.send();
+})();
+</script></body></html>
