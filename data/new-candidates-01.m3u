@@ -1,0 +1,34 @@
+#EXTM3U
+# Taube TV - NEW CANDIDATE CHANNELS FOR DEVICE TESTING
+# Generated: 2026-12-31
+# IMPORTANT: These are candidate URLs collected from public channel directories / broadcaster endpoints.
+# They have NOT been playback-tested on the user's device. Do not add to production until browser + Android TV tests pass.
+# Rights/territorial availability must be confirmed before public redistribution.
+
+#EXTINF:-1 tvg-id="NASATVPublic.us" group-title="Space & Science",NASA TV Public
+https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8
+
+#EXTINF:-1 tvg-id="NASATVMedia.us" group-title="Space & Science",NASA TV Media
+https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8
+
+#EXTINF:-1 tvg-id="NatureTV.br" group-title="Nature & Wildlife",Nature TV (Brazil)
+https://stmv1.srvif.com/nattv/nattv/playlist.m3u8
+
+
+#EXTINF:-1 tvg-id="DangerTV.us" group-title="Adventure & Documentary",Danger TV
+https://wurldangertv.global.transmit.live/hls/6862ae41cebca70ae8b8c068/v1/dangertv/vizio_us/latest/main/hls/playlist.m3u8
+
+#EXTINF:-1 tvg-id="TRTBelgesel.tr" group-title="Documentary",TRT Belgesel (Turkey)
+https://tv-trtbelgesel.medya.trt.com.tr/master_720.m3u8
+
+#EXTINF:-1 tvg-id="NovaTVAgrotour.br" group-title="Agriculture & Nature",Nova TV Agrotour (Brazil)
+https://video01.kshost.com.br/marcelo6682/marcelo6682/playlist.m3u8
+
+#EXTINF:-1 tvg-id="XtremaAnimal.ar" group-title="Nature & Wildlife",Xtrema Animal (Argentina)
+https://stmv1.cnarlatam.com/xtremaanimal/xtremaanimal/playlist.m3u8
+
+#EXTINF:-1 tvg-id="TheNest.us" group-title="Documentary",The Nest
+https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
+
+#EXTINF:-1 tvg-id="Unidentified.us" group-title="Documentary",Unidentified
+https://d3ify425qsio2d.cloudfront.net/playlist.m3u8

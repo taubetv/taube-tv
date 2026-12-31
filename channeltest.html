@@ -32,9 +32,8 @@ small{color:#999}
     var done=false,t0=Date.now(),started=false,lastT=0,err='';
     function fin(ok,why){if(done)return;done=true;clearInterval(iv);stop();cb(ok,why);}
     v.muted=true;
-    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.url;v.play();}
-    else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(v);
-      hls.on(Hls.Events.MANIFEST_PARSED,function(){v.play();});
+    if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED,function(ev,data){var lv=data.levels||[],b=-1,k;for(k=0;k<lv.length;k++){if(lv[k].height&&lv[k].height<=720&&(b<0||lv[k].bitrate>lv[b].bitrate))b=k;}if(b<0&&lv.length){b=0;}if(lv.length>1&&b>=0){hls.autoLevelCapping=b;hls.startLevel=b;hls.currentLevel=b;}v.play();});
       hls.on(Hls.Events.ERROR,function(e,d){err=d.details;if(d.fatal)fin(false,'xəta: '+d.details+(d.response?' (HTTP '+d.response.code+')':''));});}
     else return fin(false,'HLS dəstəklənmir');
     v.onerror=function(){fin(false,'video xətası '+(v.error?v.error.code:''));};
@@ -63,6 +62,6 @@ small{color:#999}
       testOne(list[idx],stable,function(ok,why){results[idx]={ok:ok,why:why};cells[idx].className=ok?'ok':'fail';cells[idx].textContent=(ok?'İŞLƏYİR ':'İŞLƏMİR ')+why;render();setTimeout(next,300);});
     })();
   };
-  var x=new XMLHttpRequest();x.open('GET','data/doc-candidates.m3u?'+Date.now());x.onload=function(){list=parse(x.responseText);SUM.textContent=list.length+' kanal yükləndi. "Hamısını yoxla" düyməsinə basın.';};x.send();
+  var x=new XMLHttpRequest();var lm=/[?&]list=([\w.\-]+)/.exec(location.search);x.open('GET','data/'+(lm?lm[1]:'doc-candidates.m3u')+'?'+Date.now());x.onload=function(){list=parse(x.responseText);SUM.textContent=list.length+' kanal yükləndi. "Hamısını yoxla" düyməsinə basın.';};x.send();
 })();
 </script></body></html>
