@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M3U8 siyahısına baxış</title>
+<style>body{background:#111;color:#ddd;font:14px/1.5 monospace;margin:16px}pre{white-space:pre-wrap;word-break:break-all;background:#1b1b1b;padding:12px;border-radius:8px}h3{color:#e8b04b}</style></head><body>
+<h3>M3U8 mətn görüntüsü</h3>
+<div id="u"></div><pre id="o">yüklənir...</pre>
+<script>
+/* Diaqnostika: playlist.html?src=<URL-kodlanmış https m3u8>. Mətni göstərir (CODECS, RESOLUTION, FRAME-RATE, BANDWIDTH). Heç nə saxlanmır. */
+var m=/[?&]src=([^&]+)/.exec(location.search),o=document.getElementById('o');
+if(!m){o.textContent='?src= yoxdur';}else{
+ var u=decodeURIComponent(m[1]);document.getElementById('u').textContent=u;
+ fetch(u).then(function(r){return r.text().then(function(t){o.textContent='HTTP '+r.status+'\n\n'+t.slice(0,6000);});})
+ .catch(function(e){o.textContent='XƏTA (CORS və ya şəbəkə): '+e;});
+}
+</script></body></html>
