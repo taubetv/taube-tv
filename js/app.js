@@ -18,7 +18,7 @@
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v22';
+  var VER = 'v23';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m, src, ln, col) { dbg('XƏTA: ' + m + ' @' + String(src || '').split('/').pop() + ':' + ln + ':' + col); return false; };
@@ -154,11 +154,11 @@
     v.classList.remove('hidden');
     $('loader').classList.remove('hidden');
     v.onplaying = function () { clearTimeout(loadTimer); $('loader').classList.add('hidden'); };
-    /* stall watchdog: if playback position does not advance for ~9 s, rebuild the player from scratch */
+    /* stall watchdog: if playback position does not advance for ~3 s, rebuild the player from scratch */
     var lastT = -1, stuck = 0;
     clearInterval(stallTimer);
     stallTimer = setInterval(function () {
-      if (v.classList.contains('hidden')) return;
+      if (v.classList.contains('hidden') || v.currentTime === 0) return;   /* not started yet: loadTimer handles it */
       if (v.currentTime === lastT) {
         if (++stuck >= 3) {
           stuck = 0; clearInterval(stallTimer);
@@ -166,7 +166,7 @@
           var k = cur; setTimeout(function () { if (k === cur) select(k); }, 200);
         }
       } else { stuck = 0; lastT = v.currentTime; }
-    }, 3000);
+    }, 1000);
     v.onerror = function () { fail(c, 'Video xətası (codec/CORS/şəbəkə).'); };
     loadTimer = setTimeout(function () { fail(c, 'Yayım 15 saniyə ərzində açılmadı.'); }, 15000);
     if (v.canPlayType('application/vnd.apple.mpegurl')) {
