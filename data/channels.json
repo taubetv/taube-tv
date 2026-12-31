@@ -127,6 +127,20 @@
    "logo": "",
    "checked": "2026-12-27",
    "nosandbox": true
+  },
+  {
+   "id": "az-aztv-yt",
+   "name": "AzTV",
+   "cat": "az",
+   "status": "PAGE",
+   "live": "",
+   "page": "https://www.youtube.com/embed/GbVq2JLNWzU?autoplay=1&rel=0",
+   "site": "",
+   "alt": "",
+   "note": "İstifadəçinin verdiyi YouTube canlı yayımı (embed). Yayımın sahibi yoxlanmayıb; digər YouTube embed kanallarında 30-40 saniyədən sonra donma olub. TV-də yoxlanmayıb.",
+   "logo": "",
+   "checked": "2026-12-31",
+   "nosandbox": true
   }
  ]
 }
