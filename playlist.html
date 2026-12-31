@@ -5,11 +5,13 @@
 <h3>M3U8 mətn görüntüsü</h3>
 <div id="u"></div><pre id="o">yüklənir...</pre>
 <script>
-/* Diaqnostika: playlist.html?src=<URL-kodlanmış https m3u8>. Mətni göstərir (CODECS, RESOLUTION, FRAME-RATE, BANDWIDTH). Heç nə saxlanmır. */
+/* Diaqnostika: playlist.html?src=<URL-kodlanmış https m3u8>[&q=regex]. q verilsə yalnız uyğun #EXTINF bloklarını göstərir. Mətni göstərir (CODECS, RESOLUTION, FRAME-RATE, BANDWIDTH). Heç nə saxlanmır. */
 var m=/[?&]src=([^&]+)/.exec(location.search),o=document.getElementById('o');
 if(!m){o.textContent='?src= yoxdur';}else{
  var u=decodeURIComponent(m[1]);document.getElementById('u').textContent=u;
- fetch(u).then(function(r){return r.text().then(function(t){o.textContent='HTTP '+r.status+'\n\n'+t.slice(0,6000);});})
+ fetch(u).then(function(r){return r.text().then(function(t){var q=/[?&]q=([^&]+)/.exec(location.search);
+   if(q){var re=new RegExp(decodeURIComponent(q[1]),'i'),L=t.split(/\r?\n/),out=[];for(var i=0;i<L.length;i++){if(L[i].indexOf('#EXTINF')===0&&re.test(L[i])){out.push(L[i]);if(L[i+1])out.push(L[i+1]);out.push('');}}t=out.join('\n')||'(filtr nəticə vermədi)';}
+   o.textContent='HTTP '+r.status+'\n\n'+t.slice(0,60000);});})
  .catch(function(e){o.textContent='XƏTA (CORS və ya şəbəkə): '+e;});
 }
 </script></body></html>
