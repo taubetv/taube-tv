@@ -18,7 +18,7 @@
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v29';
+  var VER = 'v30';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m, src, ln, col) { dbg('XƏTA: ' + m + ' @' + String(src || '').split('/').pop() + ':' + ln + ':' + col); return false; };
@@ -38,7 +38,11 @@
     list = []; secStarts = [];
     CATS.forEach(function (cat) {
       var items = channels.map(function (c, i) { return [c, i]; }).filter(function (x) { return x[0].cat === cat.id; });
+      var secOrder = [];
+      items.forEach(function (x) { var k = x[0].section || ''; if (secOrder.indexOf(k) < 0) secOrder.push(k); });
       items.sort(function (a, b) {
+        var so = secOrder.indexOf(a[0].section || '') - secOrder.indexOf(b[0].section || '');
+        if (so) return so;
         var d = (RANK[a[0].status] === undefined ? 2 : RANK[a[0].status]) - (RANK[b[0].status] === undefined ? 2 : RANK[b[0].status]);
         return d || a[1] - b[1];
       });
@@ -52,9 +56,12 @@
   function kindTxt(c) { return c.live ? 'HLS' : (c.page ? 'Səhifə' : 'Yoxdur'); }
 
   function renderMenu() {
-    var h = '', last = null;
+    var h = '', last = null, lastSub = null;
     list.forEach(function (it, i) {
-      if (it.cat.id !== last) { h += '<div class="sec">' + it.cat.icon + ' ' + it.cat.name + '</div>'; last = it.cat.id; }
+      if (it.cat.id !== last) { h += '<div class="sec">' + it.cat.icon + ' ' + it.cat.name + '</div>'; last = it.cat.id; lastSub = null; }
+      var sub = it.ch.section || '';
+      if (sub && sub !== lastSub) h += '<div class="sub">' + esc(sub) + '</div>';
+      lastSub = sub;
       h += '<button class="item f" data-i="' + i + '"><span class="nm">' + esc(it.ch.name) + '</span><span class="tg ' + kind(it.ch) + '">' + kindTxt(it.ch) + '</span></button>';
     });
     $('panel').innerHTML = h || '<p>Kanal yoxdur.</p>';
