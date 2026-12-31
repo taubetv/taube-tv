@@ -33,3 +33,6 @@ Vanilla HTML/CSS/JS Smart TV portalı. Framework və build addımı yoxdur.
 - OK basıb dropdown açılır, kanal seçilir; baxış pəncərəsindən çıxmaq lazım deyil.
 - ⛶ düyməsi iki rejim arasında keçir: kompakt (tam ekran + kiçik panel) və zolaq (üstdə 7% panel).
 - Sağ aşağıda `v9` yazısı görünür (versiya yoxlaması).
+
+## v29: dekoder məhdudiyyəti
+Taube TV-nin aparat dekoderi 1080p H.264 (High@4.0) axınlarında `MediaCodec 4003` xətası verir. Buna görə `hls.js` istifadə olunur və keyfiyyət 720p-dən yuxarı qalxmır (`maxh` sahəsi ilə kanal üçün dəyişmək olar). Real TV-də yoxlanıb: İTV artıq donmur.
