@@ -45,6 +45,58 @@
       "nosandbox": true
     },
     {
+      "id": "taube-az-tr-01",
+      "name": "AzTV",
+      "cat": "az",
+      "status": "PAGE",
+      "live": "https://operativmm.az/tvs/az/stream9/index.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Üçüncü tərəf (operativmm.az) restrim axınıdır, AzTV-nin rəsmi mənbəyi deyil. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "taube-az-tr-03",
+      "name": "ARB 24",
+      "cat": "az",
+      "status": "PAGE",
+      "live": "https://operativmm.az/tvs/arb24/stream/index.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Üçüncü tərəf (operativmm.az) restrim axınıdır, rəsmi mənbə deyil. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "taube-az-tr-02",
+      "name": "Space TV",
+      "cat": "az",
+      "status": "PAGE",
+      "live": "https://operativmm.az/tvs/space/stream8/index.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Üçüncü tərəf (operativmm.az) restrim axınıdır, rəsmi mənbə deyil. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "taube-az-tr-04",
+      "name": "CBC Sport",
+      "cat": "az",
+      "status": "PAGE",
+      "live": "https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə kataloqunda geo-blok qeydi var. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
+    },
+    {
       "name": "FTV",
       "status": "PAGE",
       "live": "https://stream.ftv.az/live/ftv.m3u8",
@@ -97,6 +149,19 @@
       "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib."
     },
     {
+      "id": "taube-az-tr-05",
+      "name": "TRT Türk",
+      "cat": "tr",
+      "status": "PAGE",
+      "live": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. TRT-nin öz CDN domenində. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
+    },
+    {
       "name": "TRT Haber",
       "status": "PAGE",
       "live": "https://tv-trthaber.medya.trt.com.tr/master_720.m3u8",
@@ -108,6 +173,32 @@
       "id": "taube-doc-15-trt-haber",
       "cat": "tr",
       "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib."
+    },
+    {
+      "id": "taube-az-tr-06",
+      "name": "NOW",
+      "cat": "tr",
+      "status": "PAGE",
+      "live": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Operator CDN linki; müvəqqəti ola bilər. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "taube-az-tr-07",
+      "name": "A Haber",
+      "cat": "tr",
+      "status": "PAGE",
+      "live": "https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8",
+      "page": "",
+      "site": "",
+      "alt": "",
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Operator CDN linki; müvəqqəti ola bilər. Hüquqi status təsdiqlənməyib.",
+      "logo": "",
+      "checked": "2026-12-31"
     },
     {
       "name": "Kanal 7",
