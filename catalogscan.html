@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taube TV - kataloq skaneri</title>
+<style>
+body{background:#111;color:#ddd;font:15px/1.4 Arial,sans-serif;margin:12px}h2{color:#e8b04b;margin:4px 0}h3{color:#e8b04b}
+button{background:#e8b04b;color:#111;border:0;border-radius:6px;padding:10px 14px;font-size:15px;margin:4px 6px 4px 0}button:disabled{opacity:.4}
+label{display:inline-block;margin:3px 10px 3px 0}input[type=text],input[type=number]{background:#1b1b1b;color:#ddd;border:1px solid #444;padding:6px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin-top:8px}td,th{border-bottom:1px solid #333;padding:4px 6px;text-align:left;vertical-align:top;font-size:13px}
+.ok{color:#4caf50;font-weight:700}.fail{color:#ef5350}.run{color:#e8b04b}small{color:#999}
+textarea{width:100%;height:140px;background:#1b1b1b;color:#ddd;border:1px solid #444;font:12px monospace}
+video{width:240px;height:135px;background:#000;position:fixed;right:8px;top:8px}
+</style></head><body>
+<video id="v" muted playsinline></video>
+<h2>Kataloq skaneri</h2>
+<small>iptv-org açıq kataloqlarını sizin brauzerinizdə yükləyir, uyğun kanalları seçir və hər birini sizin cihazda oynatmağa çalışır. Nəticə yalnız bu cihaz və şəbəkə üçün keçərlidir. Hüquqi status təsdiqlənmir.</small>
+<h3>1. Kateqoriyalar</h3>
+<div id="cats"></div>
+<label>Ad filtri (regex, boş = hamısı): <input type="text" id="re" size="28" placeholder="məs: travel|food|kino"></label>
+<label>Maks. namizəd: <input type="number" id="max" value="40" min="5" max="200" style="width:70px"></label><br>
+<label><input type="checkbox" id="no1080" checked> 1080p+ etiketlilərini atla</label>
+<label><input type="checkbox" id="stab"> Sabitlik testi (+20 san.)</label><br>
+<button id="load">Kataloqları yüklə və namizədləri seç</button><button id="run" disabled>Seçilmişləri yoxla</button><button id="cp" disabled>Keçənləri kopyala</button>
+<div id="sum"></div>
+<table id="t"></table>
+<h3>Keçənlər (channels.json üçün)</h3><textarea id="out" readonly></textarea>
+<h3>Keçməyənlər (CSV)</h3><textarea id="fails" readonly></textarea>
+<script src="js/vendor/hls.light.min.js"></script>
+<script>
+(function(){
+var CATS=['documentary','science','travel','culture','outdoor','cooking','classic','series','auto'];
+var $=function(i){return document.getElementById(i);},v=$('v'),T=$('t'),hls=null,cand=[],res=[];
+var catsDiv=$('cats');CATS.forEach(function(c){catsDiv.innerHTML+='<label><input type="checkbox" class="cat" value="categories/'+c+'.m3u"'+(c==='travel'||c==='culture'||c==='science'?' checked':'')+'> '+c+'</label>';});
+catsDiv.innerHTML+='<label><input type="checkbox" class="cat" value="countries/ru.m3u"> ru (Rusiya)</label>';
+function get(u){return new Promise(function(ok,no){var x=new XMLHttpRequest();x.open('GET',u);x.onload=function(){x.status<300?ok(x.responseText):no(u+' HTTP '+x.status);};x.onerror=function(){no(u+' (CORS/şəbəkə)');};x.send();});}
+function parse(txt,src){var L=txt.split(/\r?\n/),r=[],i,meta=null,opt=false;
+  for(i=0;i<L.length;i++){var l=L[i].trim();
+    if(l.indexOf('#EXTINF')===0){meta=l;opt=false;}
+    else if(l.indexOf('#EXTVLCOPT')===0){opt=true;}
+    else if(meta&&l&&l.charAt(0)!=='#'){
+      var name=meta.replace(/^.*,/,'').trim(),g=/group-title="([^"]*)"/.exec(meta),id=/tvg-id="([^"]*)"/.exec(meta);
+      r.push({name:name,group:g?g[1]:'',tvg:id?id[1]:'',url:l,src:src,needsHdr:opt});meta=null;opt=false;}}
+  return r;}
+function known(){var s={};return Promise.all([get('data/channels.json?'+Date.now()),get('data/removed.json?'+Date.now()),get('data/doc-candidates.m3u'),get('data/new-candidates-01.m3u')].map(function(p){return p.catch(function(){return '';});})).then(function(a){
+  try{JSON.parse(a[0]).channels.forEach(function(c){if(c.live)s[c.live]=1;});}catch(e){}
+  try{JSON.parse(a[1]).channels.forEach(function(c){if(c.live)s[c.live]=1;});}catch(e){}
+  parse(a[2],'').concat(parse(a[3],'')).forEach(function(c){s[c.url]=1;});return s;});}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+$('load').onclick=function(){
+  var sel=[].slice.call(document.querySelectorAll('.cat:checked')).map(function(e){return e.value;});if(!sel.length)return;
+  $('sum').textContent='yüklənir...';this.disabled=true;var self=this;
+  Promise.all([known()].concat(sel.map(function(s){return get('https://iptv-org.github.io/iptv/'+s).then(function(t){return parse(t,s.replace(/.*\//,'').replace('.m3u',''));}).catch(function(e){$('sum').textContent+=' | '+e;return [];});}))).then(function(a){
+    var kn=a[0],all=[],seen={},re=$('re').value?new RegExp($('re').value,'i'):null,n=0,rej={hdr:0,http:0,geo:0,known:0,dup:0,hd:0};
+    for(var i=1;i<a.length;i++)all=all.concat(a[i]);
+    all.forEach(function(c){
+      if(!/^https:/.test(c.url)){rej.http++;return;}
+      if(c.needsHdr){rej.hdr++;return;}
+      if(/geo-?blocked/i.test(c.name)){rej.geo++;return;}
+      if($('no1080').checked&&/\((1080|1440|2160)p\)/.test(c.name)){rej.hd++;return;}
+      if(kn[c.url]){rej.known++;return;}
+      if(re&&!re.test(c.name+' '+c.group)){return;}
+      var key=c.name.replace(/\s*\(.*?\)|\s*\[.*?\]/g,'').toLowerCase();
+      if(seen[key]){rej.dup++;return;}seen[key]=1;cand.push(c);});
+    cand=cand.slice(0,+$('max').value||40);
+    T.innerHTML='<tr><th><input type="checkbox" id="all" checked></th><th>#</th><th>Kanal</th><th>Kataloq</th><th>Domen</th><th>Nəticə</th></tr>';
+    cand.forEach(function(c,i){var tr=document.createElement('tr');var h=/^https?:\/\/([^\/]+)/.exec(c.url);
+      tr.innerHTML='<td><input type="checkbox" class="pick" data-i="'+i+'" checked></td><td>'+(i+1)+'</td><td>'+esc(c.name)+'</td><td>'+c.src+'</td><td><small>'+esc(h?h[1]:'')+'</small></td><td class="run">gözləyir</td>';T.appendChild(tr);c.cell=tr.cells[5];});
+    $('all').onchange=function(){[].forEach.call(document.querySelectorAll('.pick'),function(e){e.checked=$('all').checked;});};
+    $('sum').textContent='Kataloqda '+all.length+' sətir, namizəd: '+cand.length+' · atılanlar: http='+rej.http+', başlıq tələb edən='+rej.hdr+', geo='+rej.geo+', tanış='+rej.known+', təkrar='+rej.dup+', 1080p+='+rej.hd;
+    $('run').disabled=!cand.length;self.disabled=false;}).catch(function(e){$('sum').textContent='XƏTA: '+e;self.disabled=false;});};
+function stop(){try{if(hls){hls.destroy();hls=null;}}catch(e){}v.pause();v.removeAttribute('src');v.load();}
+function testOne(c,stable,cb){var done=false,t0=Date.now(),started=false,lastT=0,err='',sf=0;
+  function fin(ok,why){if(done)return;done=true;clearInterval(iv);stop();cb(ok,why);}
+  v.muted=true;
+  if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(c.url);hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED,function(ev,d){var lv=d.levels||[],b=-1,k;for(k=0;k<lv.length;k++){if(lv[k].height&&lv[k].height<=720&&(b<0||lv[k].bitrate>lv[b].bitrate))b=k;}if(b<0&&lv.length)b=0;if(lv.length>1&&b>=0){hls.autoLevelCapping=b;hls.startLevel=b;hls.currentLevel=b;}v.play();});
+    hls.on(Hls.Events.ERROR,function(e,d){err=d.details;if(d.fatal)fin(false,d.details+(d.response?' HTTP '+d.response.code:''));});}
+  else return fin(false,'HLS dəstəklənmir');
+  v.onerror=function(){fin(false,'video xətası '+(v.error?v.error.code:''));};
+  var iv=setInterval(function(){var now=Date.now();
+    if(!started){if(v.currentTime>1.5&&!v.paused){started=true;lastT=v.currentTime;sf=now;if(!stable)return fin(true,v.videoWidth+'x'+v.videoHeight);}else if(now-t0>14000)return fin(false,'14 san.-də açılmadı'+(err?' ('+err+')':''));}
+    else if(stable){if(v.currentTime<=lastT+.2&&now-sf>6000)return fin(false,'donub');if(v.currentTime>lastT+.2){lastT=v.currentTime;sf=now;}if(now-t0>34000)return fin(true,v.videoWidth+'x'+v.videoHeight+', 20 san. stabil');}},500);}
+function jsonEntry(c,i){var d=new Date().toISOString().slice(0,10);return {id:'cat-'+(i+1)+'-'+c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),name:c.name.replace(/\s*\(.*?\)|\s*\[.*?\]/g,'').trim(),cat:'world',status:'PAGE',live:c.url,page:'',site:'',alt:'',note:'Sınaqdan keçib ('+d+', bu cihaz). Mənbə: iptv-org/'+c.src+'. Hüquqi status təsdiqlənməyib.',logo:'',checked:d};}
+function render(){var ok=[],f=['kanal,kataloq,url,səbəb'],n=0;cand.forEach(function(c,i){var r=res[i];if(!r)return;n++;if(r.ok)ok.push(jsonEntry(c,i));else f.push('"'+c.name.replace(/"/g,"'")+'",'+c.src+','+c.url+',"'+r.why+'"');});
+  $('out').value=JSON.stringify(ok,null,1);$('fails').value=f.join('\n');$('cp').disabled=!ok.length;
+  $('sum').textContent=$('sum').textContent.split(' || ')[0]+' || yoxlanıb: '+n+' · PASS: '+ok.length+' · FAIL: '+(n-ok.length);}
+$('cp').onclick=function(){$('out').select();try{document.execCommand('copy');}catch(e){}};
+$('run').onclick=function(){this.disabled=true;var picks=[].slice.call(document.querySelectorAll('.pick:checked')).map(function(e){return +e.getAttribute('data-i');}),k=0,stable=$('stab').checked,self=this;res=[];
+  (function next(){if(k>=picks.length){self.disabled=false;return;}var i=picks[k++],c=cand[i];c.cell.textContent='yoxlanılır...';
+    testOne(c,stable,function(ok,why){res[i]={ok:ok,why:why};c.cell.className=ok?'ok':'fail';c.cell.textContent=(ok?'PASS ':'FAIL ')+why;render();setTimeout(next,300);});})();};
+})();
+</script></body></html>
