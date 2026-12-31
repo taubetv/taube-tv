@@ -1,0 +1,61 @@
+#EXTM3U
+#EXTINF:-1 group-title="Azərbaycan",AzTV
+https://operativmm.az/tvs/az/stream9/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",Xəzər TV
+https://xezer.tvstream.az/hls/stream/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",Space TV
+https://operativmm.az/tvs/space/stream8/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",CBC Sport
+https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8
+#EXTINF:-1 group-title="Azərbaycan",İdman TV
+https://idman.tvstream.az/hls/stream4/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",ARB 24
+https://operativmm.az/tvs/arb24/stream/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",APA TV
+http://stream.apa.tv/apastream/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",Mədəniyyət TV
+https://str.yodacdn.net/medeniyyet/index.m3u8
+#EXTINF:-1 group-title="Azərbaycan",KN Music TV
+https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="Azərbaycan",Naxçıvan TV
+https://str2.yodacdn.net/ntv/video.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT 1
+https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT Belgesel
+https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT 2
+https://tv-trt2.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT Türk
+https://tv-trtturk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT Çocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",TRT Spor
+https://tv-trtspor1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 group-title="Türkiyə",ATV Türkiye
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
+#EXTINF:-1 group-title="Türkiyə",Kanal D
+https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
+#EXTINF:-1 group-title="Türkiyə",Show TV
+https://ciner-live.daioncdn.net/showtv/showtv.m3u8
+#EXTINF:-1 group-title="Türkiyə",Star TV
+https://dogus-live.daioncdn.net/startv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə",NOW
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
+#EXTINF:-1 group-title="Türkiyə",TV8
+https://tv8-live.daioncdn.net/tv8/tv8.m3u8
+#EXTINF:-1 group-title="Türkiyə",TLC Türkiye
+https://dogus-live.daioncdn.net/tlc/tlc.m3u8
+#EXTINF:-1 group-title="Türkiyə",DMAX
+https://dogus-live.daioncdn.net/dmax/dmax.m3u8
+#EXTINF:-1 group-title="Türkiyə",NTV
+https://dogus-live.daioncdn.net/ntv/playlist.m3u8
+#EXTINF:-1 group-title="Türkiyə",A Haber
+https://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8
+#EXTINF:-1 group-title="Türkiyə",Kanal 7
+https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
+#EXTINF:-1 group-title="Türkiyə",360 TV
+https://turkmedya-live.ercdn.net/tv360/tv360.m3u8
+#EXTINF:-1 group-title="Türkiyə",TV100
+https://tv100-live.daioncdn.net/tv100/tv100_1080p.m3u8
