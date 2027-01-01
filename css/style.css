@@ -95,3 +95,6 @@ body.compact.idle #bar{gap:0}
 body.compact #clock{cursor:pointer}
 body.compact #clock{transition:margin .6s ease,padding .6s ease,border-color .6s ease}
 body.compact.idle #clock{margin-left:0;padding-left:.4vw;border-left-color:transparent!important}
+/* v38: in idle mode the clock frame disappears too */
+body.compact #bar{transition:gap .6s ease,border-color .6s ease}
+body.compact.idle #bar{border-color:transparent!important}
