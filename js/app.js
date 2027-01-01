@@ -22,7 +22,7 @@
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v36';
+  var VER = 'v37';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m, src, ln, col) { dbg('XƏTA: ' + m + ' @' + String(src || '').split('/').pop() + ':' + ln + ':' + col); return false; };
@@ -77,9 +77,22 @@
       if (sub && sub !== lastSub) h += '<div class="sub">' + esc(sub) + '</div>';
       lastSub = sub;
       var down = isDown(it.ch);
-      h += '<button class="item f' + (down ? ' down' : '') + '" data-i="' + i + '"><span class="nm">' + esc(it.ch.name) + '</span><span class="tg ' + (down ? 'off' : kind(it.ch)) + '">' + (down ? 'Offline?' : kindTxt(it.ch)) + '</span></button>';
+      var fv = isFav(it.ch.id);
+      h += '<div class="rw"><button class="item f' + (down ? ' down' : '') + '" data-i="' + i + '"><span class="nm">' + esc(it.ch.name) + '</span><span class="tg ' + (down ? 'off' : kind(it.ch)) + '">' + (down ? 'Offline?' : kindTxt(it.ch)) + '</span></button>' +
+           '<button class="fv f' + (fv ? ' on' : '') + '" data-fav="' + i + '" tabindex="-1" title="' + (fv ? 'Sevimlilərdən çıxar' : 'Sevimlilərə əlavə et') + '">' + (fv ? '★' : '☆') + '</button></div>';
     });
-    $('panel').innerHTML = '<div class="hint">★ əlavə/çıxar: pultun sarı düyməsi (yoxdursa, yuxarıdakı ☆ düyməsi)</div>' + (h || '<p>Kanal yoxdur.</p>');
+    $('panel').innerHTML = '<div class="hint">Sevimli: sağ ▶ ilə ☆-ə keçin, OK basın (və ya sarı düymə). Bölmələr arası keçid: CH+ / CH−</div>' + (h || '<p>Kanal yoxdur.</p>');
+  }
+
+  /* ---------- auto-hide: after 15 s the channel name slides away, only the clock stays ---------- */
+  var idleTimer = null, IDLE_MS = 15000;
+  function showPanel() {
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (menuOpen) { showPanel(); return; }
+      document.body.classList.add('idle');
+    }, IDLE_MS);
   }
 
   /* ---------- bar / menu / toast ---------- */
@@ -101,6 +114,7 @@
   }
   function closeMenu() {
     menuOpen = false;
+    showPanel();
     $('menu').classList.add('hidden');
     $('chBtn').focus();
   }
@@ -128,10 +142,10 @@
   function select(i, keep) {
     if (i < 0 || i >= list.length) return;
     cur = i;
+    showPanel();
     var c = list[i].ch;
     if (!keep) { c._i = 0; c._nat = false; c._st = 0; }   /* explicit choice: start from the main link again */
     lsSet(LS_LAST, c.id);
-    updateFavBtn();
     stop();
     $('chName').textContent = c.name;
     var tg = $('tag'); tg.textContent = kindTxt(c); tg.className = 'tag ' + kind(c);
@@ -262,13 +276,7 @@
   }
 
   /* ---------- favorites ---------- */
-  function updateFavBtn() {
-    var b = $('favBtn'); if (!b) return;
-    var on = cur >= 0 && isFav(list[cur].ch.id);
-    b.textContent = on ? '★' : '☆';
-    b.setAttribute('title', on ? 'Sevimlilərdən çıxar' : 'Sevimlilərə əlavə et');
-  }
-  function toggleFav(id, fromIdx) {
+  function toggleFav(id, fromIdx, onStar) {
     if (!id) return;
     var was = isFav(id), curId = cur >= 0 ? list[cur].ch.id : null;
     var curFav = cur >= 0 && list[cur].cat.id === 'fav', wasInFavSec = fromIdx >= 0 && list[fromIdx] && list[fromIdx].cat.id === 'fav';
@@ -281,13 +289,14 @@
     cur = idx >= 0 ? idx : any;
     var items = menuItems(), k;
     for (k = 0; k < items.length; k++) items[k].classList.toggle('cur', k === cur);
-    updateFavBtn();
     toast(was ? 'Sevimlilərdən çıxarıldı' : '★ Sevimlilərə əlavə edildi', 1800);
     if (menuOpen) {   /* keep the focus where the user was */
       var f = -1;
       if (wasInFavSec && was && favs.length) f = Math.min(fromIdx, favs.length - 1);
       else list.forEach(function (it, i) { if (f < 0 && it.ch.id === id && it.cat.id !== 'fav') f = i; });
-      var its = menuItems(); if (its[f]) { its[f].focus(); if (its[f].scrollIntoView) its[f].scrollIntoView({ block: 'center' }); }
+      var its = menuItems(), tg = its[f];
+      if (tg && onStar && tg.nextSibling) tg = tg.nextSibling;
+      if (tg) { tg.focus(); if (tg.scrollIntoView) tg.scrollIntoView({ block: 'center' }); }
     }
   }
 
@@ -309,10 +318,10 @@
     tick(); setInterval(tick, 1000);
   }
   function setLayout(compact) {
-    document.body.className = compact ? 'compact' : '';
+    document.body.classList.toggle('compact', !!compact);
     lsSet('ttv_layout', compact ? 'compact' : 'strip');
   }
-  function toggleLayout() { setLayout(document.body.className !== 'compact'); }
+  function toggleLayout() { setLayout(!document.body.classList.contains('compact')); }
 
   function act(a) {
     var c = cur >= 0 ? list[cur].ch : null;
@@ -320,7 +329,6 @@
     else if (a === 'prev') step(-1);
     else if (a === 'next') step(1);
     else if (a === 'fs') toggleLayout();
-    else if (a === 'fav' && c) toggleFav(c.id, -1);
     else if (a === 'open' && c) openUrl(c.page);
     else if (a === 'yt' && c) openUrl(c.yt);
     else if (a === 'alt' && c) openUrl(c.alt);
@@ -355,14 +363,19 @@
     if (best) best.focus();
   }
   function menuItems() { return Array.prototype.slice.call($('panel').querySelectorAll('.item')); }
+  function activeIdx() {   /* index of the focused row; the star button counts as its row */
+    var a = document.activeElement, i = menuItems().indexOf(a);
+    if (i < 0 && a && a.getAttribute && a.getAttribute('data-fav') !== null) i = parseInt(a.getAttribute('data-fav'), 10);
+    return i;
+  }
   function stepMenu(d) {
-    var items = menuItems(), i = items.indexOf(document.activeElement);
+    var items = menuItems(), i = activeIdx();
     if (i < 0) i = cur >= 0 ? cur : 0; else i += d;
     i = Math.max(0, Math.min(items.length - 1, i));
     if (items[i]) { items[i].focus(); if (items[i].scrollIntoView) items[i].scrollIntoView({ block: 'center' }); }
   }
   function jumpSection(d) {
-    var items = menuItems(), i = items.indexOf(document.activeElement);
+    var items = menuItems(), i = activeIdx();
     if (i < 0) i = 0;
     var t = i, k;
     if (d > 0) { for (k = 0; k < secStarts.length; k++) if (secStarts[k] > i) { t = secStarts[k]; break; } }
@@ -377,6 +390,7 @@
     lastOkAt = now;
     var a = document.activeElement;
     if (menuOpen) {
+      if (a && a.getAttribute && a.getAttribute('data-fav') !== null) { var fi = parseInt(a.getAttribute('data-fav'), 10); toggleFav(list[fi].ch.id, fi, true); return; }
       var i = menuItems().indexOf(a);
       if (i < 0) i = hoverIdx >= 0 ? hoverIdx : (cur >= 0 ? cur : 0);
       choose(i);
@@ -390,6 +404,7 @@
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, key = e.key;
     dbg('key ' + k + ' ' + key);
+    showPanel();
     var back = k === 4 || k === 8 || k === 27 || k === 461 || k === 10009 || key === 'Escape' || key === 'GoBack' || key === 'BrowserBack';
     var up = k === 38 || key === 'ArrowUp', down = k === 40 || key === 'ArrowDown';
     var left = k === 37 || key === 'ArrowLeft', right = k === 39 || key === 'ArrowRight';
@@ -400,7 +415,7 @@
 
     if (yellow) {
       e.preventDefault();
-      if (menuOpen) { var mi = menuItems().indexOf(document.activeElement); if (mi >= 0) toggleFav(list[mi].ch.id, mi); }
+      if (menuOpen) { var mi = activeIdx(); if (mi >= 0) toggleFav(list[mi].ch.id, mi, document.activeElement.getAttribute('data-fav') !== null); }
       else if (cur >= 0) toggleFav(list[cur].ch.id, -1);
       return;
     }
@@ -408,8 +423,10 @@
       if (back) { e.preventDefault(); closeMenu(); }
       else if (up) { e.preventDefault(); stepMenu(-1); }
       else if (down) { e.preventDefault(); stepMenu(1); }
-      else if (left) { e.preventDefault(); jumpSection(-1); }
-      else if (right) { e.preventDefault(); jumpSection(1); }
+      else if (chUp) { e.preventDefault(); jumpSection(-1); }
+      else if (chDn) { e.preventDefault(); jumpSection(1); }
+      else if (right) { e.preventDefault(); var ac = document.activeElement; if (ac && ac.classList.contains('item') && ac.nextSibling) ac.nextSibling.focus(); }
+      else if (left) { e.preventDefault(); var ad = document.activeElement; if (ad && ad.classList.contains('fv') && ad.previousSibling) ad.previousSibling.focus(); }
       else if (ok) { e.preventDefault(); handleOk(); }
       return;
     }
@@ -445,6 +462,7 @@
     return null;
   }
   document.addEventListener('mouseover', function (e) {
+    if (e.target && e.target.id === 'clock') showPanel();
     var it = itemOf(e.target);
     if (it && menuOpen) { hoverIdx = parseInt(it.getAttribute('data-i'), 10); if (document.activeElement !== it) it.focus(); }
   });
@@ -457,6 +475,8 @@
     var t = e.target;
     dbg('click ' + (t && t.tagName));
     if (t && t.id === 'menu') { closeMenu(); return; }
+    if (t && t.id === 'clock') { showPanel(); return; }
+    if (t && t.getAttribute && t.getAttribute('data-fav') !== null) { var fi = parseInt(t.getAttribute('data-fav'), 10); toggleFav(list[fi].ch.id, fi, true); return; }
     var it = itemOf(t);
     if (it) { choose(parseInt(it.getAttribute('data-i'), 10)); return; }
     while (t && t !== document && t.nodeType === 1) {
@@ -521,6 +541,7 @@
     document.head.appendChild(s);
   })();
 
+  showPanel();
   boot();
   loadHealth();
 })();

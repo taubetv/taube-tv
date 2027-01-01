@@ -80,10 +80,18 @@ body.compact #chBtn:focus{background:rgba(0,0,0,.55)}
 
 .sub{padding:.8vh 1.2vw .2vh;font-size:1.9vh;color:#8a8a95;text-transform:uppercase;letter-spacing:.1vw}
 
-/* v36: favorites, offline marker */
-#favBtn{font-size:3vh;padding:.6vh 1vw;color:var(--acc)}
-body.compact #favBtn{background:transparent;font-size:2.8vh;padding:.5vh .8vw;text-shadow:0 0 .6vh #000,0 0 1.2vh #000}
-body.compact #favBtn:focus{background:rgba(0,0,0,.55)}
+/* v37: star inside the list, auto-hiding panel */
+.rw{display:flex;align-items:stretch;gap:.6vw;margin-bottom:.8vh}
+.rw .item{flex:1;margin-bottom:0;min-width:0}
+.fv{flex:0 0 auto;width:6vh;background:var(--bg3);color:var(--mut);border:.4vh solid transparent;border-radius:1.2vh;font-size:3vh;font-family:inherit;cursor:pointer}
+.fv.on{color:var(--acc)}
 .hint{font-size:1.6vh;color:#7a7a85;margin-bottom:.6vh}
 .item.down .nm{opacity:.55}
 .item .tg.off{color:var(--err)}
+body.compact #chBtn{transition:max-width .6s ease,padding .6s ease,opacity .45s ease}
+body.compact #bar{transition:gap .6s ease}
+body.compact.idle #chBtn{max-width:0;padding-left:0;padding-right:0;opacity:0;border-width:0;box-shadow:none!important;overflow:hidden}
+body.compact.idle #bar{gap:0}
+body.compact #clock{cursor:pointer}
+body.compact #clock{transition:margin .6s ease,padding .6s ease,border-color .6s ease}
+body.compact.idle #clock{margin-left:0;padding-left:.4vw;border-left-color:transparent!important}
