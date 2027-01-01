@@ -133,7 +133,10 @@
       "checked": "2026-12-31",
       "id": "taube-doc-13-trt-1",
       "cat": "tr",
-      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib."
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib.",
+      "live2": [
+        "https://tv-trt1.medya.trt.com.tr/master.m3u8"
+      ]
     },
     {
       "name": "TRT 2",
@@ -172,7 +175,10 @@
       "checked": "2026-12-31",
       "id": "taube-doc-15-trt-haber",
       "cat": "tr",
-      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib."
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib.",
+      "live2": [
+        "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
+      ]
     },
     {
       "id": "taube-az-tr-06",
@@ -211,7 +217,10 @@
       "checked": "2026-12-31",
       "id": "taube-doc-18-kanal-7",
       "cat": "tr",
-      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib."
+      "note": "İstifadəçi tərəfindən sınaqdan keçirilib (2026-12-31, brauzer testi). TV-də yoxlanmayıb. Mənbə: icma siyahısı; rəsmi icazə təsdiqlənməyib.",
+      "live2": [
+        "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8"
+      ]
     },
     {
       "name": "Beyaz TV",

@@ -79,3 +79,11 @@ body.compact #clock{color:var(--acc);text-shadow:0 0 .6vh #000,0 0 1.2vh #000;bo
 body.compact #chBtn:focus{background:rgba(0,0,0,.55)}
 
 .sub{padding:.8vh 1.2vw .2vh;font-size:1.9vh;color:#8a8a95;text-transform:uppercase;letter-spacing:.1vw}
+
+/* v36: favorites, offline marker */
+#favBtn{font-size:3vh;padding:.6vh 1vw;color:var(--acc)}
+body.compact #favBtn{background:transparent;font-size:2.8vh;padding:.5vh .8vw;text-shadow:0 0 .6vh #000,0 0 1.2vh #000}
+body.compact #favBtn:focus{background:rgba(0,0,0,.55)}
+.hint{font-size:1.6vh;color:#7a7a85;margin-bottom:.6vh}
+.item.down .nm{opacity:.55}
+.item .tg.off{color:var(--err)}

@@ -3,22 +3,26 @@
   'use strict';
 
   var CATS = [
+    { id: 'fav', icon: '★', name: 'SEVİMLİLƏR' },
     { id: 'az', icon: '🇦🇿', name: 'AZƏRBAYCAN' },
     { id: 'tr', icon: '🇹🇷', name: 'TÜRKİYƏ' },
     { id: 'ru', icon: '🇷🇺', name: 'RUSİYA' },
     { id: 'world', icon: '🌍', name: 'NATIONAL GEOGRAPHIC & DISCOVERY' }
   ];
   var RANK = { VERIFIED: 0, PAGE: 1, UNAVAILABLE: 2 };
-  var LS_LAST = 'ttv_last';
+  var LS_LAST = 'ttv_last', LS_FAV = 'ttv_favs';
 
   var $ = function (id) { return document.getElementById(id); };
+  var all = [];           // all channels from channels.json
+  var favs = [];          // favorite channel ids (localStorage)
+  var health = {};        // data/health.json results by channel id
   var list = [];          // flat, ordered: [{ch, cat}]
   var secStarts = [];     // item index where each section starts
   var cur = -1;
   var hls = null, stallTimer = null, loadTimer = null, frameTimer = null, toastTimer = null;
   var menuOpen = false;
 
-  var VER = 'v35';
+  var VER = 'v36';
   var lastChoose = 0, lastChooseIdx = -1;
   function dbg(t) { var d = document.getElementById('dbg'); if (d) d.textContent = VER + ' | ' + t; }
   window.onerror = function (m, src, ln, col) { dbg('XƏTA: ' + m + ' @' + String(src || '').split('/').pop() + ':' + ln + ':' + col); return false; };
@@ -31,13 +35,23 @@
   }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function isFav(id) { return favs.indexOf(id) >= 0; }
+  function loadFavs() { try { favs = JSON.parse(lsGet(LS_FAV) || '[]') || []; } catch (e) { favs = []; } if (!(favs instanceof Array)) favs = []; }
+  function saveFavs() { lsSet(LS_FAV, JSON.stringify(favs)); }
+  function isDown(c) { var h = health[c.id]; return !!(h && h.fails >= 2); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
 
   /* ---------- data ---------- */
   function buildList(channels) {
     list = []; secStarts = [];
     CATS.forEach(function (cat) {
-      var items = channels.map(function (c, i) { return [c, i]; }).filter(function (x) { return x[0].cat === cat.id; });
+      var items = channels.map(function (c, i) { return [c, i]; }).filter(function (x) { return cat.id === 'fav' ? isFav(x[0].id) : x[0].cat === cat.id; });
+      if (cat.id === 'fav') {   /* favorites keep the order in which they were added */
+        items.sort(function (a, b) { return favs.indexOf(a[0].id) - favs.indexOf(b[0].id); });
+        items.forEach(function (x) { list.push({ ch: x[0], cat: cat }); });
+        if (items.length) secStarts.push(list.length - items.length);
+        return;
+      }
       var secOrder = [];
       items.forEach(function (x) { var k = x[0].section || ''; if (secOrder.indexOf(k) < 0) secOrder.push(k); });
       items.sort(function (a, b) {
@@ -59,12 +73,13 @@
     var h = '', last = null, lastSub = null;
     list.forEach(function (it, i) {
       if (it.cat.id !== last) { h += '<div class="sec">' + it.cat.icon + ' ' + it.cat.name + '</div>'; last = it.cat.id; lastSub = null; }
-      var sub = it.ch.section || '';
+      var sub = it.cat.id === 'fav' ? '' : (it.ch.section || '');
       if (sub && sub !== lastSub) h += '<div class="sub">' + esc(sub) + '</div>';
       lastSub = sub;
-      h += '<button class="item f" data-i="' + i + '"><span class="nm">' + esc(it.ch.name) + '</span><span class="tg ' + kind(it.ch) + '">' + kindTxt(it.ch) + '</span></button>';
+      var down = isDown(it.ch);
+      h += '<button class="item f' + (down ? ' down' : '') + '" data-i="' + i + '"><span class="nm">' + esc(it.ch.name) + '</span><span class="tg ' + (down ? 'off' : kind(it.ch)) + '">' + (down ? 'Offline?' : kindTxt(it.ch)) + '</span></button>';
     });
-    $('panel').innerHTML = h || '<p>Kanal yoxdur.</p>';
+    $('panel').innerHTML = '<div class="hint">★ əlavə/çıxar: pultun sarı düyməsi (yoxdursa, yuxarıdakı ☆ düyməsi)</div>' + (h || '<p>Kanal yoxdur.</p>');
   }
 
   /* ---------- bar / menu / toast ---------- */
@@ -110,11 +125,13 @@
     $('info').classList.add('hidden');
   }
 
-  function select(i) {
+  function select(i, keep) {
     if (i < 0 || i >= list.length) return;
     cur = i;
     var c = list[i].ch;
+    if (!keep) { c._i = 0; c._nat = false; c._st = 0; }   /* explicit choice: start from the main link again */
     lsSet(LS_LAST, c.id);
+    updateFavBtn();
     stop();
     $('chName').textContent = c.name;
     var tg = $('tag'); tg.textContent = kindTxt(c); tg.className = 'tag ' + kind(c);
@@ -129,7 +146,9 @@
   }
   function step(d) {
     if (!list.length) return;
-    var n = (cur + d + list.length) % list.length;
+    var inFav = cur >= 0 && list[cur].cat.id === 'fav', n = cur, guard = list.length;
+    do { n = (n + d + list.length) % list.length; guard--; } while (guard > 0 && (list[n].cat.id === 'fav') !== inFav);
+    if (guard <= 0 && (list[n].cat.id === 'fav') !== inFav) return;
     select(n);
     toast(list[n].ch.name, 1800);
   }
@@ -156,7 +175,16 @@
     f.src = c.page;
   }
 
+  function srcs(c) { return [c.live].concat(c.live2 ? (c.live2 instanceof Array ? c.live2 : [c.live2]) : []); }
+  function hasNext(c) { return (c._i || 0) + 1 < srcs(c).length; }
+  function nextSrc(c, why) {
+    c._i = (c._i || 0) + 1; c._nat = false; c._st = 0;
+    toast(why + ' Ehtiyat linkə keçilir (' + (c._i + 1) + '/' + srcs(c).length + ')…', 3500);
+    var k = cur; setTimeout(function () { if (k === cur) select(k, true); }, 300);
+  }
+
   function playHls(c) {
+    var url = srcs(c)[c._i || 0];
     var v = $('video');
     v.classList.remove('hidden');
     $('loader').classList.remove('hidden');
@@ -169,15 +197,17 @@
       if (v.currentTime === lastT) {
         if (++stuck >= 3) {
           stuck = 0; clearInterval(stallTimer);
+          c._st = (c._st || 0) + 1;
+          if (c._st >= 2 && hasNext(c)) { nextSrc(c, 'Yayım təkrar donur.'); return; }
           toast('Yayım donub, yenidən qoşulur…', 3000);
-          var k = cur; setTimeout(function () { if (k === cur) select(k); }, 200);
+          var k = cur; setTimeout(function () { if (k === cur) select(k, true); }, 200);
         }
       } else { stuck = 0; lastT = v.currentTime; }
     }, 1000);
     v.onerror = function () { fail(c, 'Video xətası (codec/CORS/şəbəkə).'); };
     loadTimer = setTimeout(function () { fail(c, 'Yayım 15 saniyə ərzində açılmadı.'); }, 15000);
     var nativeOk = !!v.canPlayType('application/vnd.apple.mpegurl');
-    function playNative() { v.src = c.live; safePlay(v); }
+    function playNative() { v.src = url; safePlay(v); }
     function playJs() {
       /* hls.js lets us cap the rendition: this TV's hardware decoder fails on 1080p H.264 (MediaCodec error 4003) */
       var maxH = c.maxh || 720;
@@ -194,7 +224,7 @@
         if (lv.length > 1) { hls.autoLevelCapping = best; hls.startLevel = best; hls.currentLevel = best; }
         safePlay(v);
       });
-      hls.loadSource(c.live);
+      hls.loadSource(url);
       hls.attachMedia(v);
     }
     function go(tries) {
@@ -214,6 +244,8 @@
     var keepIdx = cur;
     stop();
     if (keepIdx !== cur) return;
+    if (c.live && hasNext(c)) { nextSrc(c, msg); return; }
+    c._i = 0;
     showInfo(c, msg, true);
   }
 
@@ -227,6 +259,36 @@
     h += '<button class="btn f" data-act="menu">☰ Başqa kanal</button>';
     $('infoBtns').innerHTML = h;
     $('info').classList.remove('hidden');
+  }
+
+  /* ---------- favorites ---------- */
+  function updateFavBtn() {
+    var b = $('favBtn'); if (!b) return;
+    var on = cur >= 0 && isFav(list[cur].ch.id);
+    b.textContent = on ? '★' : '☆';
+    b.setAttribute('title', on ? 'Sevimlilərdən çıxar' : 'Sevimlilərə əlavə et');
+  }
+  function toggleFav(id, fromIdx) {
+    if (!id) return;
+    var was = isFav(id), curId = cur >= 0 ? list[cur].ch.id : null;
+    var curFav = cur >= 0 && list[cur].cat.id === 'fav', wasInFavSec = fromIdx >= 0 && list[fromIdx] && list[fromIdx].cat.id === 'fav';
+    if (was) favs.splice(favs.indexOf(id), 1); else favs.push(id);
+    saveFavs();
+    buildList(all); renderMenu();
+    /* keep the playing channel selected (same copy if it still exists) */
+    var idx = -1, any = -1;
+    list.forEach(function (it, i) { if (it.ch.id === curId) { any = i; if ((it.cat.id === 'fav') === curFav) idx = i; } });
+    cur = idx >= 0 ? idx : any;
+    var items = menuItems(), k;
+    for (k = 0; k < items.length; k++) items[k].classList.toggle('cur', k === cur);
+    updateFavBtn();
+    toast(was ? 'Sevimlilərdən çıxarıldı' : '★ Sevimlilərə əlavə edildi', 1800);
+    if (menuOpen) {   /* keep the focus where the user was */
+      var f = -1;
+      if (wasInFavSec && was && favs.length) f = Math.min(fromIdx, favs.length - 1);
+      else list.forEach(function (it, i) { if (f < 0 && it.ch.id === id && it.cat.id !== 'fav') f = i; });
+      var its = menuItems(); if (its[f]) { its[f].focus(); if (its[f].scrollIntoView) its[f].scrollIntoView({ block: 'center' }); }
+    }
   }
 
   /* ---------- actions ---------- */
@@ -258,6 +320,7 @@
     else if (a === 'prev') step(-1);
     else if (a === 'next') step(1);
     else if (a === 'fs') toggleLayout();
+    else if (a === 'fav' && c) toggleFav(c.id, -1);
     else if (a === 'open' && c) openUrl(c.page);
     else if (a === 'yt' && c) openUrl(c.yt);
     else if (a === 'alt' && c) openUrl(c.alt);
@@ -331,9 +394,16 @@
     var up = k === 38 || key === 'ArrowUp', down = k === 40 || key === 'ArrowDown';
     var left = k === 37 || key === 'ArrowLeft', right = k === 39 || key === 'ArrowRight';
     var ok = k === 13 || k === 23 || key === 'Enter';
+    var yellow = k === 405 || key === 'ColorF2Yellow' || key === 'f' || key === 'F';
     var chUp = k === 33 || k === 427 || key === 'ChannelUp' || key === 'PageUp';
     var chDn = k === 34 || k === 428 || key === 'ChannelDown' || key === 'PageDown';
 
+    if (yellow) {
+      e.preventDefault();
+      if (menuOpen) { var mi = menuItems().indexOf(document.activeElement); if (mi >= 0) toggleFav(list[mi].ch.id, mi); }
+      else if (cur >= 0) toggleFav(list[cur].ch.id, -1);
+      return;
+    }
     if (menuOpen) {
       if (back) { e.preventDefault(); closeMenu(); }
       else if (up) { e.preventDefault(); stepMenu(-1); }
@@ -397,6 +467,7 @@
 
   /* ---------- boot ---------- */
   function start(channels) {
+    all = channels; loadFavs();
     buildList(channels);
     renderMenu();
     setLayout(true); startClock();
@@ -426,6 +497,21 @@
     x.onerror = x.ontimeout = function () { start([]); };
     x.send();
   }
+  /* daily stream check result (written by GitHub Actions); optional, failures are ignored */
+  function loadHealth() {
+    var h = new XMLHttpRequest();
+    h.open('GET', 'data/health.json?v=' + Date.now()); h.timeout = 8000;
+    h.onload = function () {
+      try { health = JSON.parse(h.responseText).results || {}; } catch (e) { return; }
+      if (!list.length) return;
+      var ai = menuItems().indexOf(document.activeElement);
+      renderMenu();
+      var its = menuItems(), k;
+      for (k = 0; k < its.length; k++) its[k].classList.toggle('cur', k === cur);
+      if (menuOpen) { var t = its[ai >= 0 ? ai : (cur >= 0 ? cur : 0)]; if (t) t.focus(); }
+    };
+    h.send();
+  }
 
   /* hls.js is always loaded (resolution cap); native HLS stays as fallback */
   var hlsLoading = true;
@@ -436,4 +522,5 @@
   })();
 
   boot();
+  loadHealth();
 })();
