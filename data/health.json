@@ -1,391 +1,391 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "note": "Runner-side check (no picture test, geo-blocks not bypassed).",
  "results": {
   "az-baku-tv": {
-   "ok": true,
-   "reason": "ok",
-   "checked": "2027-01-01",
-   "fails": 0,
+   "ok": false,
+   "reason": "HTTP 404",
+   "checked": "2027-01-02",
+   "fails": 1,
    "last_ok": "2027-01-01"
   },
   "az-itv": {
    "ok": false,
    "reason": "net: timed out",
-   "checked": "2027-01-01",
-   "fails": 1,
+   "checked": "2027-01-02",
+   "fails": 2,
    "last_ok": null
   },
   "doc-bbc-earth": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-cgtn-documentary": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-curiosity-now": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-history-hit": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-inwild": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-love-the-planet": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-naturetime": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-terra-mater-wild": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-waterbear": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-wedotv-big-stories": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "doc-wildearth": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-az-tr-01": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-az-tr-02": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-az-tr-03": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-az-tr-04": {
    "ok": false,
    "reason": "HTTP 403",
-   "checked": "2027-01-01",
-   "fails": 1,
+   "checked": "2027-01-02",
+   "fails": 2,
    "last_ok": null
   },
   "taube-az-tr-05": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-az-tr-06": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-az-tr-07": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-01": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-02": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-03": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-04": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-05": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-06": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-07": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-08": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-09": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-10": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-18": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-20": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-curated-21": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-13-trt-1": {
-   "ok": false,
-   "reason": "HTTP 404; HTTP 404",
-   "checked": "2027-01-01",
-   "fails": 1,
-   "last_ok": null
+   "ok": true,
+   "reason": "ok (backup link 1)",
+   "checked": "2027-01-02",
+   "fails": 0,
+   "last_ok": "2027-01-02"
   },
   "taube-doc-14-trt-2": {
    "ok": false,
    "reason": "HTTP 404",
-   "checked": "2027-01-01",
-   "fails": 1,
+   "checked": "2027-01-02",
+   "fails": 2,
    "last_ok": null
   },
   "taube-doc-15-trt-haber": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-18-kanal-7": {
    "ok": false,
    "reason": "HTTP 401; HTTP 401",
-   "checked": "2027-01-01",
-   "fails": 1,
+   "checked": "2027-01-02",
+   "fails": 2,
    "last_ok": null
   },
   "taube-doc-19-beyaz-tv": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-20-360-tv": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-23-antenna-80s-movies": {
-   "ok": false,
-   "reason": "HTTP 503",
-   "checked": "2027-01-01",
-   "fails": 1,
-   "last_ok": null
+   "ok": true,
+   "reason": "ok",
+   "checked": "2027-01-02",
+   "fails": 0,
+   "last_ok": "2027-01-02"
   },
   "taube-doc-27-tvs-classic-movies": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-28-russia-24-international": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-28-tvs-hollywood-history": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-29-100-klassika": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-3-ftv": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-30-100-lyubov": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-30-mireasa": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-31-100-muzhskoe": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-32-100-fakty": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-34-sankt-peterburg-hd": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-38-star-cinema": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-39-star-family": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-4-gunaz-tv": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-4-lanzhou-culture-tourism-channel": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   },
   "taube-doc-7-law-crime": {
    "ok": true,
    "reason": "ok",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "fails": 0,
-   "last_ok": "2027-01-01"
+   "last_ok": "2027-01-02"
   }
  }
 }
